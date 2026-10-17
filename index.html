@@ -192,7 +192,69 @@
     @media(max-width:950px){.photo-grid{grid-template-columns:1fr 1fr}.photo-card.large{grid-column:1/-1}.checkout-layout{grid-template-columns:1fr}}
     @media(max-width:700px){.order-steps,.photo-grid{grid-template-columns:1fr}.photo-card.large{grid-column:auto}.payment-options{grid-template-columns:1fr}.mobile-menu-item{display:block}}
 
-  </style>
+  
+
+/* V15: stable cart sheet; prevent background page movement on touch screens */
+html.cart-open,body.cart-open{overflow:hidden!important;overscroll-behavior:none!important}
+.cart-drawer{position:fixed!important;inset:0!important;overflow:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y}
+.cart-drawer .shade{position:absolute;inset:0;touch-action:none}
+.cart-drawer .drawer{display:flex;flex-direction:column;min-height:0;overscroll-behavior:contain;touch-action:pan-y}
+.cart-drawer .drawer-head,.cart-drawer .cart-progress,.cart-drawer .cart-footer{flex:0 0 auto}
+.cart-drawer .cart-items{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.cart-drawer .cart-footer{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:650px){
+  .cart-drawer .drawer{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height: min(82dvh,760px)!important;max-height:82dvh!important;min-height:430px!important;box-sizing:border-box!important;border-radius:26px 26px 0 0!important;padding:18px 16px max(12px,env(safe-area-inset-bottom))!important;overflow:hidden!important;transform:translateZ(0);will-change:auto}
+  .cart-drawer .drawer-head{padding-bottom:12px}
+  .cart-drawer .cart-progress{margin:12px 0 0;padding:11px 12px}
+  .cart-drawer .cart-items{max-height:none!important;margin:12px 0;min-height:70px;padding-bottom:8px}
+  .cart-drawer .cart-footer{padding-top:12px;background:#fffdf8!important}
+  .cart-drawer .cart-footer-actions{display:flex!important;margin-bottom:8px}
+  .cart-drawer .continue-cart{padding:10px 12px}
+  .cart-drawer .total{font-size:17px;margin-bottom:7px}
+  .cart-drawer .cart-footer-note{font-size:10px;margin:5px 0 8px}
+  .cart-drawer .checkout{min-height:50px;padding:13px}
+}
+@media(max-height:600px) and (max-width:650px){.cart-drawer .drawer{height:90dvh!important;max-height:90dvh!important;min-height:0!important}.cart-drawer .cart-progress{padding:8px 10px}.cart-drawer .cart-footer-actions{display:none!important}}
+
+
+
+/* V16 — refined product catalogue: clean pack photography, balanced cards, readable pricing */
+#buyView .shop-note{font-size:13px;line-height:1.6;padding:13px 16px;border:1px solid #e3e9df;border-radius:12px;background:#f8faf6;color:#5f6e61;margin:0 0 20px}
+#buyView .market-toolbar{align-items:center;gap:12px;margin-bottom:18px}
+#buyView .search input{min-height:50px;border-radius:12px;background:#fff}
+#buyView .filters{max-width:100%;overflow-x:auto;scrollbar-width:none;padding:2px 1px 5px}
+#buyView .filters::-webkit-scrollbar{display:none}
+#buyView .products{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:18px}
+#buyView .product{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e3e8df;border-radius:16px;box-shadow:0 3px 14px rgba(30,55,35,.035);transition:box-shadow .18s ease,border-color .18s ease}
+#buyView .product:hover{transform:translateY(-2px);border-color:#cbdac5;box-shadow:0 12px 26px rgba(30,55,35,.08)}
+#buyView .product-img{height:202px;flex:0 0 202px;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(145deg,#f7f8f2,#eaf0e4);border-bottom:1px solid #edf0e8}
+#buyView .product-img::after{width:145px;height:145px;right:-30px;bottom:-58px;background:rgba(47,107,58,.055);z-index:-1}
+#buyView .tag{top:12px;left:12px;padding:5px 8px;font-size:9px;letter-spacing:.07em;color:#526253}
+#buyView .packshot{width:116px;height:150px;transform:none;filter:drop-shadow(0 8px 8px rgba(26,45,28,.13))}
+#buyView .packshot .pack-top{height:19px;left:14px;right:14px}
+#buyView .packshot .pack-body{inset:6px 7px 2px;border-radius:11px 11px 15px 15px}
+#buyView .packshot .brand-ribbon{left:14px;right:14px;top:25px;padding:5px 3px;font-size:8px;letter-spacing:.04em;line-height:1.2}
+#buyView .packshot .pack-title{left:15px;right:15px;top:54px;max-height:30px;overflow:hidden;font-size:8px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#buyView .packshot .pack-icon{top:86px;font-size:27px;line-height:1.1}
+#buyView .packshot .pack-size{left:17px;right:17px;bottom:10px;padding:4px 2px;font-size:8px;white-space:nowrap}
+#buyView .product-body{display:flex;flex-direction:column;flex:1;padding:15px 15px 14px;min-width:0}
+#buyView .product-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+#buyView .brand-mini{font-size:9px;letter-spacing:.01em;padding:5px 7px;background:#f0f5ec;color:#315d3a;border:1px solid #e0ead9;border-radius:6px}
+#buyView .unit-note{font-size:10px;color:#748074}
+#buyView .product-body h3{font-size:15px;line-height:1.35;min-height:40px;margin:0;color:#243529;overflow-wrap:break-word}
+#buyView .product-body p{font-size:12px;line-height:1.55;min-height:56px;margin:7px 0 14px;color:#6a766b}
+#buyView .price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid #f0f2ed}
+#buyView .price-main{min-width:0}
+#buyView .price-main b{font-size:21px;letter-spacing:-.035em;white-space:nowrap;color:#1d3826}
+#buyView .price-main span{display:block;font-size:10px;color:#788278;margin-top:2px}
+#buyView .add{flex:0 0 auto;max-width:none;min-height:39px;padding:10px 12px;border-radius:9px;font-size:11px;white-space:nowrap;line-height:1.2;background:#24583a}
+#buyView .add.go-cart{background:#f0f5ec;color:#24583a;border:1px solid #dce8d5}
+#buyView .add.go-cart:hover{background:#e4efdc}
+@media(max-width:1050px){#buyView .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(max-width:760px){#buyView .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#buyView .product-img{height:174px;flex-basis:174px}#buyView .packshot{transform:scale(.88)}#buyView .product-body{padding:12px}#buyView .product-body h3{font-size:14px;min-height:38px}#buyView .product-body p{font-size:11px;min-height:52px;margin-bottom:11px}#buyView .price-row{align-items:flex-start;flex-direction:column;gap:10px}#buyView .add{width:100%;min-height:40px;font-size:11px}#buyView .price-main b{font-size:20px}}
+@media(max-width:380px){#buyView .products{gap:9px}#buyView .product-img{height:154px;flex-basis:154px}#buyView .packshot{transform:scale(.78)}#buyView .product-body{padding:10px}#buyView .product-body h3{font-size:13px}#buyView .product-body p{font-size:10px}#buyView .brand-mini{font-size:8px}#buyView .unit-note{font-size:9px}}
+
+</style>
 </head>
 <body>
   <div class="topbar">Fair-price grain procurement • Pickup in 2–3 days • Farmer-first marketplace</div>
@@ -205,6 +267,12 @@
           </div>
           <div class="brand-text">Fasal Mandi<small>by Farmer's Choice</small></div>
         </button>
+        <div class="desktop-links" aria-label="Main navigation">
+          <button class="desktop-nav-link" onclick="showView('buy')">Shop products</button>
+          <button class="desktop-nav-link" onclick="showView('sell')">Sell grain</button>
+          <button class="desktop-nav-link" onclick="openOrderHistoryFromMenu()">My orders</button>
+          <button class="desktop-account-link" id="desktopAccountBtn" onclick="openAccountFromMenu()"><span class="desktop-avatar" id="desktopAccountAvatar">👤</span><span id="desktopAccountTitle">Login / Sign up</span></button>
+        </div>
         <div class="navlinks">
           <button class="mobile-menu-item menu-link account-menu" id="accountMenuBtn" onclick="openAccountFromMenu()">
             <span class="menu-icon">👤</span><span class="menu-copy"><span id="accountMenuTitle">Sign up / Login</span><small id="accountMenuSub">Account required to place orders</small></span>
@@ -215,13 +283,18 @@
           <button class="mobile-menu-item menu-link" onclick="showView('sell')">
             <span class="menu-icon">🌾</span><span class="menu-copy"><span>Sell Grain</span><small>List your harvest</small></span>
           </button>
-          <button class="mobile-menu-item menu-link cart-btn" onclick="openCart()">
-            <span class="cart-left"><span class="menu-icon">🛒</span><span class="menu-copy"><span>Cart</span><small>Review your items</small></span></span>
-            <span class="badge" id="cartCount">0</span>
-          </button>
           <button class="mobile-menu-item menu-link history-menu" onclick="openOrderHistoryFromMenu()">
             <span class="menu-icon">📦</span><span class="menu-copy"><span>Order History</span><small>Your orders & requests</small></span>
           </button>
+          <div class="language-menu-control">
+            <label for="languageSelect"><span aria-hidden="true">🌐</span> <span data-language-label>Language / ভাষা</span></label>
+            <select id="languageSelect" aria-label="Choose website language" onchange="setLanguage(this.value)">
+              <option value="en">English</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+            <small>Choose your preferred language</small>
+          </div>
         </div>
         <button class="header-cart-btn" onclick="openCart()" aria-label="Open shopping cart">
           <span class="header-cart-icon">🛒</span>
@@ -240,7 +313,7 @@
           <div>
             <span class="eyebrow">🌾 Welcome to Fasal Mandi</span>
             <h1>From your field to a fairer market.</h1>
-            <p>Farmers list their paddy, wheat and other grains. Our team checks the produce, arranges pickup within 2–3 days and pays a transparent market-linked price. We then supply raw grain or turn it into quality food products.</p>
+            <p>Farmers can list paddy, wheat or mustard. Our team checks the produce, arranges pickup within 2–3 days and confirms a transparent, market-linked offer. These crops are then processed into rice, atta, mustard oil and useful by-products for buyers.</p>
             <div class="pill-row">
               <span class="pill">Direct farmer procurement</span>
               <span class="pill">Quality checked</span>
@@ -248,8 +321,8 @@
               <span class="pill">Farmer's Choice products</span>
             </div>
             <div class="hero-actions">
-              <button class="choice-btn sell" onclick="showView('sell')"><span class="label">For farmers</span><h3>Sell</h3><span>List paddy, wheat, mustard & more</span><span class="choice-icon">🌾</span></button>
-              <button class="choice-btn buy" onclick="showView('buy')"><span class="label">For customers & buyers</span><h3>Buy</h3><span>Shop rice, flour, oil & bulk grain</span><span class="choice-icon">🛒</span></button>
+              <button class="choice-btn sell" onclick="showView('sell')"><span class="label">For farmers</span><h3>Sell</h3><span>List paddy, wheat or mustard</span><span class="choice-icon">🌾</span></button>
+              <button class="choice-btn buy" onclick="showView('buy')"><span class="label">For customers & buyers</span><h3>Buy</h3><span>Shop rice, atta, mustard oil & by-products</span><span class="choice-icon">🛒</span></button>
             </div>
           </div>
           <div class="hero-visual" aria-label="Farm illustration">
@@ -302,27 +375,24 @@
       <div class="shell order-section">
         <div class="order-panel">
           <div class="section-head">
-            <div><span class="eyebrow">📦 Simple ordering</span><h2 style="margin-top:12px">Order in 3 easy steps.</h2><p>Whether you sell your harvest or buy Farmer's Choice products.</p></div>
+            <div><span class="eyebrow">📦 Simple ordering</span><h2 style="margin-top:12px">Order in 3 easy steps.</h2><p>Farmers can list paddy, wheat or mustard. Customers can choose retail or wholesale packs.</p></div>
           </div>
           <div class="order-steps">
-            <article class="order-step"><div class="num">1</div><h3>Choose</h3><p>Select Sell or Buy, then choose the grain, variety or finished product you need.</p></article>
+            <article class="order-step"><div class="num">1</div><h3>Choose</h3><p>Farmers choose paddy, wheat or mustard. Buyers choose retail or wholesale products.</p></article>
             <article class="order-step"><div class="num">2</div><h3>Place your order</h3><p>Enter quantity and contact details. Login is required before submitting a Buy or Sell order.</p></article>
             <article class="order-step"><div class="num">3</div><h3>We complete it</h3><p>Our team arranges collection or delivery and confirms the final order and payment.</p></article>
           </div>
 
         </div>
       </div>
-
-      <div class="shell trust"><div class="trust-grid"><div class="trust-card"><b>01 • List your grain</b><span>Choose paddy, wheat, mustard or another crop.</span></div><div class="trust-card"><b>02 • We inspect</b><span>Our team verifies weight and basic quality.</span></div><div class="trust-card"><b>03 • We collect</b><span>Pickup is scheduled in 2–3 days.</span></div><div class="trust-card"><b>04 • We add value</b><span>Raw grain becomes rice, flour or oil.</span></div></div></div>
-      <footer><div class="shell foot"><p>© 2026 Fasal Mandi • A Farmer's Choice prototype</p><div class="foot-links"><span>Fair Price</span><span>Trusted Procurement</span><span>Quality Products</span></div></div></footer>
     </section>
 
     <section id="sellView" class="view">
       <div class="shell page">
-        <div class="section-head"><div><button class="back" onclick="showView('home')">← Back</button><h2 style="margin-top:18px">Sell your grain</h2><p>Tell us what you have. Our team will contact you and arrange pickup.</p></div></div>
+        <div class="section-head"><div><button class="back" onclick="showView('home')">← Back</button><h2 style="margin-top:18px">Sell your grain</h2><p>Currently accepting paddy, wheat and mustard. Choose your crop and request collection in a few simple steps.</p></div></div>
         <div class="sell-layout">
           <div class="panel stepper"><span class="eyebrow" style="font-size:10px">Farmer pickup journey</span><div class="steps">
-            <div class="step active" data-sell-step="1"><div class="dot">1</div><div><b>Choose product</b><span>Paddy, wheat, mustard & more</span></div></div>
+            <div class="step active" data-sell-step="1"><div class="dot">1</div><div><b>Choose product</b><span>Paddy, wheat and mustard only</span></div></div>
             <div class="step" data-sell-step="2"><div class="dot">2</div><div><b>Quantity & quality</b><span>Quantity + unit + variety</span></div></div>
             <div class="step" data-sell-step="3"><div class="dot">3</div><div><b>Pickup details</b><span>Where should our team visit?</span></div></div>
           </div></div>
@@ -339,10 +409,18 @@
 
     <section id="buyView" class="view">
       <div class="shell page">
-        <div class="section-head"><div><button class="back" onclick="showView('home')">← Back</button><h2 style="margin-top:18px">Shop Farmer's Choice</h2><p>Quality grain and value-added products from our procurement network.</p></div><button class="primary" onclick="openCart()">View cart <span id="cartCount2">0</span></button></div>
-        <div class="panel" style="padding:18px">
-          <div class="shop-note">All products are shown with a <b>FARMER'S CHOICE</b> branded pack design for your prototype. Add-to-cart is free to use; login is required at checkout.</div>
-          <div class="market-toolbar"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchBox" placeholder="Search rice, atta, oil, dal, paddy..." oninput="renderProducts()"/></div><div class="filters" id="filters"></div></div>
+        <div class="section-head"><div><button class="back" onclick="showView('home')">← Back</button><h2 style="margin-top:18px">Shop Farmer's Choice</h2><p>Rice, atta, mustard oil and crop by-products from paddy, wheat and mustard.</p></div><button class="primary" onclick="openCart()">View cart <span id="cartCount2">0</span></button></div>
+        <div class="panel buy-catalogue-panel" style="padding:18px">
+          <section class="buyer-mode-panel" aria-labelledby="buyerModeHeading">
+            <div class="buyer-mode-heading"><span class="eyebrow">CHOOSE YOUR SHOPPING TYPE</span><h3 id="buyerModeHeading">Shopping for home or business?</h3><p>Choose the pack size that suits you. Wholesale packs are larger and priced 5% lower than the equivalent retail quantity.</p></div>
+            <div class="buyer-mode-options" role="group" aria-label="Choose retail or wholesale">
+              <button type="button" id="retailModeBtn" class="buyer-mode-btn" onclick="setBuyMode('retail')"><span class="buyer-mode-icon" aria-hidden="true">⌂</span><span class="buyer-mode-text"><strong>Retail</strong><small>For homes & everyday shopping</small></span><span class="buyer-mode-check" aria-hidden="true">✓</span></button>
+              <button type="button" id="wholesaleModeBtn" class="buyer-mode-btn" onclick="setBuyMode('wholesale')"><span class="buyer-mode-icon" aria-hidden="true">▦</span><span class="buyer-mode-text"><strong>Wholesale</strong><small>For shops, hotels & bulk buyers</small></span><span class="buyer-mode-save">5% OFF</span></button>
+            </div>
+            <p class="buyer-mode-status" id="buyerModeSummary">Retail prices · Small packs for household use.</p>
+          </section>
+          <div class="shop-note" id="buyModeNote">Products made from paddy, wheat and mustard sourced through our farmer network. Prices are shown per pack.</div>
+          <div class="market-toolbar"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchBox" placeholder="Search rice, atta, mustard oil, seed, bran..." oninput="renderProducts()"/></div><div class="filters" id="filters"></div></div>
           <div class="products" id="products"></div>
         </div>
       </div>
@@ -380,6 +458,7 @@
               <button class="secondary-btn" onclick="showView('history')">📦 Order history</button>
               <button class="secondary-btn" onclick="logoutAccount()" id="logoutBtn">Logout</button>
             </div>
+            <section id="wholesaleLoyaltyPanel" class="loyalty-panel" aria-live="polite"></section>
           </div>
           <div class="account-grid" id="accountForms">
             <div class="account-box">
@@ -404,7 +483,7 @@
 
   </main>
 
-  <div class="cart-drawer" id="cartDrawer"><div class="shade" onclick="closeCart()"></div><aside class="drawer"><div class="drawer-head"><div><span class="mini-badge">🛒 Farmer's Choice basket</span><h3>Your cart</h3><p id="cartSubline">0 items • Ready to shop</p></div><button class="close" onclick="closeCart()" aria-label="Close cart">✕</button></div><div class="cart-progress" id="cartDeliveryProgress"><strong>Add products to unlock free delivery</strong><div class="progress-track"><div class="progress-fill" id="cartProgressFill"></div></div></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-footer-actions"><button class="continue-cart" onclick="closeCart();showView('buy')">← Continue shopping</button></div><div class="total"><span>Cart subtotal</span><span id="cartTotal">₹0</span></div><div class="cart-footer-note">🔒 Secure checkout • Login required to place an order</div><button class="checkout" onclick="checkout()">Proceed to secure checkout →</button></div></aside></div>
+  <div class="cart-drawer" id="cartDrawer"><div class="shade" onclick="closeCart()"></div><aside class="drawer"><div class="drawer-head"><div><span class="mini-badge">🛒 Farmer's Choice basket</span><h3>Your cart</h3><p id="cartSubline">0 items • Ready to shop</p></div><button class="close" onclick="closeCart()" aria-label="Close cart">✕</button></div><div class="cart-progress" id="cartDeliveryProgress"><strong>Add products to unlock free delivery</strong><div class="progress-track"><div class="progress-fill" id="cartProgressFill"></div></div></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-footer-actions"><button class="continue-cart" onclick="continueShoppingFromCart()">← Continue shopping</button></div><div class="total"><span>Cart subtotal</span><span id="cartTotal">₹0</span></div><div class="cart-footer-note">🔒 Secure checkout • Login required to place an order</div><button class="checkout" onclick="checkout()">Proceed to secure checkout →</button></div></aside></div>
 
   <section id="checkoutView" class="checkout-view">
     <div class="shell page">
@@ -433,6 +512,12 @@
           <h3>Your order</h3>
           <p>Review your selected Farmer's Choice products.</p>
           <div class="checkout-items" id="checkoutItems"></div>
+          <div class="promo-card">
+            <div class="promo-card-head"><strong>Have a promo code?</strong><small>Enter a code to save on this order.</small></div>
+            <div class="promo-controls"><input id="promoCodeInput" type="text" maxlength="24" placeholder="Enter promo code" autocomplete="off" aria-label="Promo code" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode();}"><button type="button" class="primary" onclick="applyPromoCode()">Apply</button></div>
+            <p class="promo-hint">Try <b>FASAL5</b> for 5% off on ₹199+ orders, or <b>WELCOME10</b> for 10% off on ₹499+ orders. Caps apply.</p>
+            <p id="promoMessage" class="promo-message" role="status" aria-live="polite"></p>
+          </div>
           <div class="charges" id="checkoutBreakdown"></div>
           <div id="deliveryNote" class="checkout-note"></div>
           <div class="checkout-total"><span>Grand total</span><span id="checkoutTotal">₹0</span></div>
@@ -449,65 +534,120 @@
     // Example: https://script.google.com/macros/s/XXXXXXXX/exec
     const GOOGLE_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwDE4Gx-8y55cwoWbCO5w4iXpsm2lS3RuUVuHUTJR-WY7DrqTleMGxkgL5aZ2pAeK5q8g/exec';
     const productData = {
-      Paddy:{emoji:'🌾', varieties:['Miniket','Swarna','Swarna Sub-1','IR-36','IR-64','Gobindobhog','Lal Minikit','Banskati','Jaya','MTU-1010','Other']},
-      Wheat:{emoji:'🌾', varieties:['Lokwan','Sharbati','PBW-343','PBW-502','DBW-187','HD-2967','Local variety','Other']},
-      Mustard:{emoji:'🌼', varieties:['Black mustard','Yellow mustard','Toria','Pusa Bold','Varuna','Local variety','Other']},
-      Maize:{emoji:'🌽', varieties:['Yellow maize','White maize','Hybrid maize','Local variety','Other']},
-      Other:{emoji:'🌱', varieties:['Lentil','Moong','Masoor','Chana','Barley','Bajra','Jowar','Local variety','Other']}
+      Paddy:{emoji:'🌾',image:'https://images.pexels.com/photos/18446086/pexels-photo-18446086.jpeg?auto=compress&cs=tinysrgb&w=600',desc:'Unmilled paddy grains', varieties:['Miniket','Swarna','Swarna Sub-1','IR-36','IR-64','Gobindobhog','Lal Minikit','Banskati','Jaya','MTU-1010','Ranjit','Kataribhog','Dudheswar','Local variety']},
+      Wheat:{emoji:'🌾',image:'https://images.pexels.com/photos/11789292/pexels-photo-11789292.jpeg?auto=compress&cs=tinysrgb&w=600',desc:'Harvested wheat grains', varieties:['Lokwan','Sharbati','PBW-343','PBW-502','DBW-187','HD-2967','Local variety']},
+      Mustard:{emoji:'🌼',image:'https://images.pexels.com/photos/5988321/pexels-photo-5988321.jpeg?auto=compress&cs=tinysrgb&w=600',desc:'Mustard seeds for oil', varieties:['Black mustard','Yellow mustard','Toria','Pusa Bold','Varuna','Local variety']}
     };
+    // Retail SKUs are household-friendly packs. Wholesale SKUs are larger business packs,
+    // priced at a 5% saving against their equivalent retail quantity (prototype pricing).
     const products = [
-      {id:1,name:'Swarna Raw Paddy',cat:'Raw Grain',icon:'🌾',unit:'quintal',price:2550,desc:'Clean paddy for rice mills and bulk buyers.',pack:'25 kg bag'},
-      {id:2,name:'Miniket Premium Rice',cat:'Rice',icon:'🍚',unit:'kg',price:74,desc:'Everyday premium rice with a clean, consistent grain.',pack:'1 kg packet'},
-      {id:3,name:"Farmer's Choice Miniket Rice 5 kg",cat:'Rice',icon:'🍚',unit:'pack',price:365,desc:'Popular family rice pack sourced through our farmer network.',pack:'5 kg packet'},
-      {id:4,name:"Farmer's Choice Gobindobhog Rice 5 kg",cat:'Rice',icon:'🍚',unit:'pack',price:520,desc:'Aromatic short-grain rice for festive and special meals.',pack:'5 kg packet'},
-      {id:5,name:"Farmer's Choice Sona Masoori Rice 5 kg",cat:'Rice',icon:'🍚',unit:'pack',price:330,desc:'Light, versatile rice for everyday cooking.',pack:'5 kg packet'},
-      {id:6,name:"Farmer's Choice Basmati Rice 5 kg",cat:'Rice',icon:'🍚',unit:'pack',price:590,desc:'Long-grain aromatic rice for biryani and premium dishes.',pack:'5 kg packet'},
-      {id:7,name:"Farmer's Choice Whole Wheat Atta 5 kg",cat:'Flour',icon:'🌾',unit:'pack',price:265,desc:'Freshly milled whole wheat atta for everyday rotis.',pack:'5 kg packet'},
-      {id:8,name:"Farmer's Choice Whole Wheat Atta 10 kg",cat:'Flour',icon:'🌾',unit:'pack',price:510,desc:'Family-size atta pack made from selected wheat.',pack:'10 kg packet'},
-      {id:9,name:"Farmer's Choice Mustard Oil 1 L",cat:'Oil',icon:'🫗',unit:'litre',price:158,desc:'Traditional mustard oil with a bold, rich flavour.',pack:'1 litre bottle'},
-      {id:10,name:"Farmer's Choice Mustard Oil 5 L",cat:'Oil',icon:'🫗',unit:'can',price:745,desc:'Value-size mustard oil for regular home kitchens.',pack:'5 litre can'},
-      {id:11,name:"Farmer's Choice Moong Dal 1 kg",cat:'Dal & Pulses',icon:'🫘',unit:'pack',price:155,desc:'Clean split moong dal for light, everyday meals.',pack:'1 kg packet'},
-      {id:12,name:"Farmer's Choice Masoor Dal 1 kg",cat:'Dal & Pulses',icon:'🫘',unit:'pack',price:125,desc:'Red lentils selected for quick cooking and smooth texture.',pack:'1 kg packet'},
-      {id:13,name:"Farmer's Choice Chana Dal 1 kg",cat:'Dal & Pulses',icon:'🫘',unit:'pack',price:110,desc:'Nutty chana dal suitable for curries, snacks and sweets.',pack:'1 kg packet'},
-      {id:14,name:"Farmer's Choice Poha 1 kg",cat:'Staples',icon:'🍚',unit:'pack',price:70,desc:'Flattened rice for breakfast, snacks and quick meals.',pack:'1 kg packet'},
-      {id:15,name:"Farmer's Choice Suji 1 kg",cat:'Staples',icon:'🌾',unit:'pack',price:62,desc:'Fine semolina for upma, halwa and baking.',pack:'1 kg packet'},
-      {id:16,name:"Farmer's Choice Mustard Seed 1 kg",cat:'Raw Grain',icon:'🌼',unit:'pack',price:93,desc:'Clean mustard seed for home cooking and traditional use.',pack:'1 kg packet'}
+      // RETAIL — household and small-quantity packs
+      {id:201,mode:'retail',name:'Miniket Premium Rice',cat:'Rice',icon:'🍚',unit:'pack',price:74,desc:'Everyday rice for family meals, packed in a convenient 1 kg size.',pack:'1 kg packet',imageKey:'rice'},
+      {id:202,mode:'retail',name:'Miniket Premium Rice Family Pack',cat:'Rice',icon:'🍚',unit:'pack',price:370,desc:'A practical family pack for regular home cooking.',pack:'5 kg bag',imageKey:'riceVariety'},
+      {id:203,mode:'retail',name:'Gobindobhog Aromatic Rice',cat:'Rice',icon:'🍚',unit:'pack',price:110,desc:'Fragrant short-grain rice for special meals and traditional recipes.',pack:'1 kg packet',imageKey:'riceVariety'},
+      {id:204,mode:'retail',name:'Sona Masoori Rice',cat:'Rice',icon:'🍚',unit:'pack',price:66,desc:'Light, versatile rice for everyday household meals.',pack:'1 kg packet',imageKey:'rice'},
+      {id:213,mode:'retail',name:'Swarna Parboiled Rice',cat:'Rice',icon:'🍚',unit:'pack',price:58,desc:'Popular everyday parboiled rice for family meals.',pack:'1 kg packet',imageKey:'rice'},
+      {id:214,mode:'retail',name:'Biryani Special Basmati Rice',cat:'Rice',icon:'🍚',unit:'pack',price:145,desc:'Long-grain aromatic rice suitable for biryani and special dishes.',pack:'1 kg packet',imageKey:'riceVariety'},
+      {id:215,mode:'retail',name:'Kataribhog Aromatic Rice',cat:'Rice',icon:'🍚',unit:'pack',price:125,desc:'Aromatic rice variety suited to traditional Bengali meals.',pack:'1 kg packet',imageKey:'riceVariety'},
+      {id:216,mode:'retail',name:'IR-64 Parboiled Rice',cat:'Rice',icon:'🍚',unit:'pack',price:62,desc:'Versatile parboiled rice for daily household cooking.',pack:'1 kg packet',imageKey:'rice'},
+      {id:205,mode:'retail',name:'Whole Wheat Atta',cat:'Flour',icon:'🌾',unit:'pack',price:55,desc:'Whole wheat flour for rotis, parathas and daily cooking.',pack:'1 kg packet',imageKey:'flour'},
+      {id:206,mode:'retail',name:'Whole Wheat Atta Family Pack',cat:'Flour',icon:'🌾',unit:'pack',price:265,desc:'A family-sized atta pack for everyday kitchen use.',pack:'5 kg bag',imageKey:'flour'},
+      {id:207,mode:'retail',name:'Farmer’s Choice Mustard Oil',cat:'Oil',icon:'🫗',unit:'pack',price:158,desc:'Mustard oil for everyday cooking. Final specifications confirmed before dispatch.',pack:'1 litre bottle',imageKey:'oil'},
+      {id:208,mode:'retail',name:'Farmer’s Choice Mustard Oil Family Pack',cat:'Oil',icon:'🫗',unit:'pack',price:790,desc:'A larger oil pack for households that use mustard oil regularly.',pack:'5 litre can',imageKey:'oil'},
+      {id:209,mode:'retail',name:'Mustard Seed',cat:'Seeds',icon:'🌼',unit:'pack',price:93,desc:'Clean mustard seed for household cooking and spice use.',pack:'1 kg packet',imageKey:'mustard'},
+      {id:210,mode:'retail',name:'Rice Bran',cat:'By-products',icon:'🌾',unit:'pack',price:45,desc:'Rice-milling by-product for suitable feed or processing uses; not a ready-to-eat food.',pack:'1 kg utility pack',imageKey:'riceBran'},
+      {id:211,mode:'retail',name:'Wheat Bran',cat:'By-products',icon:'🌾',unit:'pack',price:35,desc:'Wheat-milling by-product for suitable feed or processing uses.',pack:'1 kg utility pack',imageKey:'wheatBran'},
+      {id:212,mode:'retail',name:'Mustard Oil Cake',cat:'By-products',icon:'🌼',unit:'pack',price:250,desc:'Mustard pressing by-product intended for livestock-feed use, not for human consumption.',pack:'5 kg feed pack',imageKey:'mustardCake'},
+      {id:217,mode:'retail',name:'Rice Husk',cat:'By-products',icon:'🌾',unit:'pack',price:25,desc:'Rice-milling husk for suitable agricultural, bedding or biomass uses; not edible.',pack:'1 kg utility pack',imageKey:'riceHusk'},
+      // WHOLESALE — stores, hotels, caterers, food businesses and feed buyers
+      {id:301,mode:'wholesale',name:'Miniket Premium Rice',cat:'Rice',icon:'🍚',unit:'bulk pack',price:1758,comparePrice:1850,desc:'Bulk rice for restaurants, caterers and shops. Price is 5% below the equivalent retail quantity.',pack:'25 kg bag',imageKey:'rice'},
+      {id:302,mode:'wholesale',name:'Gobindobhog Aromatic Rice',cat:'Rice',icon:'🍚',unit:'bulk pack',price:2613,comparePrice:2750,desc:'Aromatic bulk rice for restaurants and specialist food retailers.',pack:'25 kg sack',imageKey:'riceVariety'},
+      {id:303,mode:'wholesale',name:'Sona Masoori Rice',cat:'Rice',icon:'🍚',unit:'bulk pack',price:1568,comparePrice:1650,desc:'Versatile bulk rice for kitchens, caterers and grocery stores.',pack:'25 kg bag',imageKey:'rice'},
+      {id:311,mode:'wholesale',name:'Swarna Parboiled Rice',cat:'Rice',icon:'🍚',unit:'bulk pack',price:1378,comparePrice:1450,desc:'Bulk parboiled rice for grocery shops, canteens and food businesses.',pack:'25 kg bag',imageKey:'rice'},
+      {id:312,mode:'wholesale',name:'Biryani Special Basmati Rice',cat:'Rice',icon:'🍚',unit:'bulk pack',price:3800,comparePrice:4000,desc:'Long-grain aromatic bulk rice for restaurants, caterers and hotels.',pack:'25 kg sack',imageKey:'riceVariety'},
+      {id:313,mode:'wholesale',name:'Kataribhog Aromatic Rice',cat:'Rice',icon:'🍚',unit:'bulk pack',price:3325,comparePrice:3500,desc:'Aromatic rice for specialist retailers, caterers and restaurants.',pack:'25 kg sack',imageKey:'riceVariety'},
+      {id:314,mode:'wholesale',name:'IR-64 Parboiled Rice',cat:'Rice',icon:'🍚',unit:'bulk pack',price:1473,comparePrice:1550,desc:'Versatile bulk parboiled rice for commercial kitchens and shops.',pack:'25 kg bag',imageKey:'rice'},
+      {id:304,mode:'wholesale',name:'Whole Wheat Atta',cat:'Flour',icon:'🌾',unit:'bulk pack',price:1259,comparePrice:1325,desc:'Bulk whole wheat flour for hotels, bakeries, caterers and retailers.',pack:'25 kg sack',imageKey:'flour'},
+      {id:305,mode:'wholesale',name:'Whole Wheat Atta Institutional Pack',cat:'Flour',icon:'🌾',unit:'bulk pack',price:2518,comparePrice:2650,desc:'Larger flour format for high-volume kitchens and food businesses.',pack:'50 kg bag',imageKey:'flour'},
+      {id:306,mode:'wholesale',name:'Farmer’s Choice Mustard Oil',cat:'Oil',icon:'🫗',unit:'bulk pack',price:2252,comparePrice:2370,desc:'Bulk mustard oil for commercial kitchens and food-service businesses.',pack:'15 litre can',imageKey:'oil'},
+      {id:307,mode:'wholesale',name:'Mustard Seed',cat:'Seeds',icon:'🌼',unit:'bulk pack',price:2209,comparePrice:2325,desc:'Clean mustard seed for spice retailers and food processors.',pack:'25 kg sack',imageKey:'mustard'},
+      {id:308,mode:'wholesale',name:'Rice Bran',cat:'By-products',icon:'🌾',unit:'bulk pack',price:1069,comparePrice:1125,desc:'Bulk rice-milling by-product for appropriate feed or processing buyers.',pack:'25 kg bag',imageKey:'riceBran'},
+      {id:309,mode:'wholesale',name:'Wheat Bran',cat:'By-products',icon:'🌾',unit:'bulk pack',price:831,comparePrice:875,desc:'Bulk wheat-milling by-product for suitable feed or processing use.',pack:'25 kg bag',imageKey:'wheatBran'},
+      {id:310,mode:'wholesale',name:'Mustard Oil Cake',cat:'By-products',icon:'🌼',unit:'bulk pack',price:1188,comparePrice:1250,desc:'Bulk mustard pressing by-product intended for livestock-feed use, not human consumption.',pack:'25 kg feed bag',imageKey:'mustardCake'},
+      {id:315,mode:'wholesale',name:'Rice Husk',cat:'By-products',icon:'🌾',unit:'bulk pack',price:594,comparePrice:625,desc:'Bulk rice husk for suitable agricultural, bedding or biomass uses; not edible.',pack:'25 kg utility bag',imageKey:'riceHusk'}
     ];
     let selectedProduct='Paddy', sellStep=1, cart=[];
+    let buyMode='retail';
+    try{if(localStorage.getItem('fasalMandiBuyerMode')==='wholesale') buyMode='wholesale';}catch(e){}
 
-    function showView(view){
-      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-      document.querySelectorAll('.checkout-view').forEach(v=>v.classList.remove('active'));
+    const FM_ROUTE_NAME = 'fasalMandiRoute';
+    const FM_VALID_VIEWS = ['home','buy','sell','history','account','checkout'];
+    function getActiveViewName(){
+      const checkout=document.getElementById('checkoutView');
+      if(checkout && checkout.classList.contains('active')) return 'checkout';
+      const active=document.querySelector('.view.active');
+      return active ? active.id.replace(/View$/,'') : 'home';
+    }
+    function routeUrl(view){
+      return window.location.pathname + window.location.search + '#' + view;
+    }
+    function showView(view, options={}){
+      if(!FM_VALID_VIEWS.includes(view)) view='home';
       const target=document.getElementById(view+'View');
       if(!target) return;
+      const activeNow=getActiveViewName();
+      const state=window.history.state;
+      if(options.history !== false && (activeNow !== view || (state && state.cartOpen))){
+        window.history.pushState({[FM_ROUTE_NAME]:true,view},'',routeUrl(view));
+      }else if(options.history !== false && (!state || !state[FM_ROUTE_NAME])){
+        window.history.replaceState({[FM_ROUTE_NAME]:true,view},'',routeUrl(view));
+      }
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      document.querySelectorAll('.checkout-view').forEach(v=>v.classList.remove('active'));
       target.classList.add('active');
-      document.querySelector('main').style.minHeight='calc(100vh - 120px)';
-      window.scrollTo({top:0,behavior:'smooth'});
+      const main=document.querySelector('main');
+      if(main){ main.style.display = view==='checkout' ? 'none' : ''; main.style.minHeight = view==='checkout' ? '0' : 'calc(100vh - 120px)'; }
+      window.scrollTo({top:0,behavior:options.history===false?'auto':'smooth'});
       if(view==='buy') renderProducts();
       if(view==='history') renderOrderHistory();
       if(view==='account') updateAccountUI();
       closeMobileMenu();
     }
+    function handleFasalMandiPopState(event){
+      const state=event.state;
+      const drawer=document.getElementById('cartDrawer');
+      if(state && state[FM_ROUTE_NAME] && state.cartOpen){
+        const view=FM_VALID_VIEWS.includes(state.view)?state.view:'home';
+        showView(view,{history:false});
+        openCart({history:false});
+        return;
+      }
+      closeCart({force:true});
+      const hashView=window.location.hash.replace(/^#/, '');
+      const view=state && state[FM_ROUTE_NAME] && FM_VALID_VIEWS.includes(state.view)
+        ? state.view
+        : (FM_VALID_VIEWS.includes(hashView)?hashView:'home');
+      showView(view,{history:false});
+    }
+    function initializeFasalMandiHistory(){
+      const hashView=window.location.hash.replace(/^#/, '');
+      const currentState=window.history.state;
+      const view=currentState && currentState[FM_ROUTE_NAME] && FM_VALID_VIEWS.includes(currentState.view)
+        ? currentState.view
+        : (FM_VALID_VIEWS.includes(hashView)?hashView:'home');
+      window.history.replaceState({[FM_ROUTE_NAME]:true,view},'',routeUrl(view));
+      showView(view,{history:false});
+      window.addEventListener('popstate',handleFasalMandiPopState);
+      window.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCart();closeMobileMenu();}});
+    }
     function toggleMobileMenu(){
       const n=document.querySelector('.navlinks');
-      if(n.classList.contains('open')){closeMobileMenu();return;}
-      n.classList.add('open');
-      n.style.position='absolute';
-      n.style.top='70px';
-      n.style.right='12px';
-      n.style.background='#fff';
-      n.style.padding='10px';
-      n.style.width='min(290px, calc(100vw - 24px))';
-      n.style.zIndex='40';
-      n.style.border='1px solid var(--line)';
-      n.style.borderRadius='18px';
-      n.style.flexDirection='column';
-      n.style.boxShadow='0 18px 45px rgba(26,47,29,.14)';
+      if(!n) return;
+      n.classList.toggle('open');
     }
     function closeMobileMenu(){
       const n=document.querySelector('.navlinks');
-      n.classList.remove('open');
-      if(window.innerWidth<=950) n.style.display='';
+      if(n) n.classList.remove('open');
     }
     function openOrderHistoryFromMenu(){
       closeMobileMenu();
@@ -526,7 +666,8 @@
     function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
     function renderProductOptions(){
       const box=document.getElementById('productOptions');
-      box.innerHTML=Object.entries(productData).map(([name,meta])=>`<button type="button" class="option ${name===selectedProduct?'selected':''}" onclick="selectSellProduct('${name}')"><span class="emoji">${meta.emoji}</span><b>${name}</b><span>${name==='Other'?'Tell us what you have':'Ready for pickup'}</span></button>`).join('');
+      box.innerHTML=Object.entries(productData).map(([name,meta])=>`<button type="button" class="option ${name===selectedProduct?'selected':''}" onclick="selectSellProduct('${name}')"><img class="crop-photo" src="${meta.image}" alt="${name} crop photo" loading="lazy" onerror="this.style.display='none'"><b>${name}</b><span>${meta.desc}</span></button>`).join('');
+      if(currentLanguage && currentLanguage!=='en') translateSubtree(box);
     }
     function selectSellProduct(name){selectedProduct=name;renderProductOptions();populateVarieties();}
     function populateVarieties(){document.getElementById('variety').innerHTML=productData[selectedProduct].varieties.map(v=>`<option>${v}</option>`).join('')}
@@ -597,35 +738,75 @@
       sellStep=1;selectedProduct='Paddy';renderProductOptions();populateVarieties();updateSellUI();
     }
     function renderFilters(){
-      const cats=['All','Rice','Flour','Oil','Dal & Pulses','Staples','Raw Grain'];document.getElementById('filters').innerHTML=cats.map((c,i)=>`<button class="chip-btn ${i===0?'active':''}" data-cat="${c}" onclick="filterProducts('${c}',this)">${c}</button>`).join('');
+      const cats=['All','Rice','Flour','Oil','Seeds','By-products'];
+      document.getElementById('filters').innerHTML=cats.map((c,i)=>`<button class="chip-btn ${i===0?'active':''}" data-cat="${c}" onclick="filterProducts('${c}',this)">${c}</button>`).join('');
     }
     let activeCat='All';
-    function filterProducts(cat,el){activeCat=cat;document.querySelectorAll('.chip-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderProducts()}
-    function packPalette(cat){
-      const palettes={
-        Rice:['#2f6b3a','#1e5129'],Flour:['#9b6e33','#70491f'],Oil:['#b77719','#81520d'],
-        'Dal & Pulses':['#a76422','#713f17'],Staples:['#7c7540','#585427'],'Raw Grain':['#809747','#52652d']
-      };
-      return palettes[cat]||['#3d7548','#244d2e'];
+    function filterProducts(cat,el){activeCat=cat;document.querySelectorAll('.chip-btn').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderProducts()}
+    function renderBuyerMode(){
+      const retail=document.getElementById('retailModeBtn');
+      const wholesale=document.getElementById('wholesaleModeBtn');
+      if(retail){retail.classList.toggle('active',buyMode==='retail');retail.setAttribute('aria-pressed',String(buyMode==='retail'));}
+      if(wholesale){wholesale.classList.toggle('active',buyMode==='wholesale');wholesale.setAttribute('aria-pressed',String(buyMode==='wholesale'));}
+      const summary=document.getElementById('buyerModeSummary');
+      const note=document.getElementById('buyModeNote');
+      if(summary) summary.textContent=buyMode==='retail'?'Retail selection · Convenient packs for households and everyday shopping.':'Wholesale selection · Larger packs for shops, hotels, caterers and other businesses. Wholesale prices include a 5% bulk saving against the equivalent retail quantity.';
+      if(note) note.textContent=buyMode==='retail'?'Browse household-size rice, atta, mustard oil, mustard seed and useful crop by-products.':'Browse larger sacks, bags and cans for business use. A 5% bulk saving is included in the displayed wholesale prices.';
     }
-    function renderPack(p){
-      const [main,dark]=packPalette(p.cat);
-      return `<div class="packshot" style="--pack-main:${main};--pack-dark:${dark}"><div class="pack-top"></div><div class="pack-body"></div><div class="brand-ribbon">FARMER'S CHOICE</div><div class="pack-title">${p.name.replace(/Farmer's Choice /i,'').replace(/\s+\d+\s*(kg|L|l)$/i,'')}</div><div class="pack-icon">${p.icon}</div><div class="pack-size">${p.pack||p.unit}</div><div class="pack-gloss"></div></div>`;
+    function setBuyMode(mode){
+      if(!['retail','wholesale'].includes(mode)||mode===buyMode)return;
+      if(cart.length){
+        const ok=window.confirm('Changing Retail / Wholesale clears the current cart so one order keeps a consistent pack size and price. Continue?');
+        if(!ok)return;
+        cart=[];
+        updateCart();
+      }
+      buyMode=mode;
+      try{localStorage.setItem('fasalMandiBuyerMode',mode);}catch(e){}
+      activeCat='All';
+      const search=document.getElementById('searchBox');if(search)search.value='';
+      renderFilters();renderBuyerMode();renderProducts();
     }
-    function productCartQty(id){
-      const item=cart.find(x=>x.id===id);
-      return item ? item.qty : 0;
+    const PRODUCT_IMAGES = {
+      rice: 'https://images.pexels.com/photos/31555433/pexels-photo-31555433.jpeg?auto=compress&cs=tinysrgb&w=900',
+      riceVariety: 'https://images.pexels.com/photos/8108069/pexels-photo-8108069.jpeg?auto=compress&cs=tinysrgb&w=900',
+      grain: 'https://images.pexels.com/photos/8108057/pexels-photo-8108057.jpeg?auto=compress&cs=tinysrgb&w=900',
+      flour: 'https://images.pexels.com/photos/36617926/pexels-photo-36617926.jpeg?auto=compress&cs=tinysrgb&w=900',
+      oil: 'https://images.pexels.com/photos/12284682/pexels-photo-12284682.jpeg?auto=compress&cs=tinysrgb&w=900',
+      pulses: 'https://images.pexels.com/photos/18697673/pexels-photo-18697673.jpeg?auto=compress&cs=tinysrgb&w=900',
+      mustard: 'https://images.pexels.com/photos/9628825/pexels-photo-9628825.jpeg?auto=compress&cs=tinysrgb&w=900',
+      byproduct: 'https://static.india.gov.in/npiprod/odop/uploads/rice_bran_oil_and_de_oiled_rice_bran_86d1bfbcc2.jpg',
+      riceBran: 'https://static.india.gov.in/npiprod/odop/uploads/rice_bran_oil_and_de_oiled_rice_bran_86d1bfbcc2.jpg',
+      wheatBran: 'https://sc04.alicdn.com/kf/Ac4f2a2c424d5424da4e26530fe5aae8fu/268747863/Ac4f2a2c424d5424da4e26530fe5aae8fu.jpeg',
+      mustardCake: 'https://www.jalajgroup.net/images/Mustard-Oil-Cake.jpg',
+      riceHusk: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Rice_husk.jpg'
+    };
+    function productImageFor(p){
+      if(p.imageKey && PRODUCT_IMAGES[p.imageKey]) return PRODUCT_IMAGES[p.imageKey];
+      if(p.cat==='Rice') return PRODUCT_IMAGES.rice;
+      if(p.cat==='Flour') return PRODUCT_IMAGES.flour;
+      if(p.cat==='Oil') return PRODUCT_IMAGES.oil;
+      if(p.cat==='By-products') return PRODUCT_IMAGES.byproduct;
+      if(p.cat==='Seeds') return PRODUCT_IMAGES.mustard;
+      return PRODUCT_IMAGES.grain;
     }
+    function productCartQty(id){const item=cart.find(x=>x.id===id);return item?item.qty:0;}
     function renderProducts(){
-      const q=(document.getElementById('searchBox')?.value||'').toLowerCase();const list=products.filter(p=>(activeCat==='All'||p.cat===activeCat)&&(`${p.name} ${p.cat} ${p.desc}`.toLowerCase().includes(q)));
+      const q=(document.getElementById('searchBox')?.value||'').trim().toLowerCase();
+      const list=products.filter(p=>p.mode===buyMode&&(activeCat==='All'||p.cat===activeCat)&&(`${p.name} ${p.cat} ${p.desc} ${p.pack||''}`.toLowerCase().includes(q)));
       const box=document.getElementById('products');
-      if(!list.length){box.innerHTML='<div class="empty">No products match your search. Try rice, flour, oil, dal or staples.</div>';return}
+      if(!list.length){box.innerHTML='<div class="empty">No products found. Try another search or category.</div>';return;}
       box.innerHTML=list.map(p=>{
         const inCart=productCartQty(p.id)>0;
         const button=inCart
-          ? `<button class="add go-cart" onclick="openCart()">🛒 Go to cart</button>`
-          : `<button class="add" onclick="addToCart(${p.id})">Add to cart</button>`;
-        return `<article class="product panel"><div class="product-img"><span class="tag">${p.cat}</span>${renderPack(p)}</div><div class="product-body"><div class="product-meta"><span class="brand-mini">✓ Farmer's Choice</span><span class="unit-note">${p.pack||'Fresh stock'}</span></div><h3>${p.name}</h3><p>${p.desc}</p><div class="price-row"><div class="price-main"><b>₹${p.price.toLocaleString('en-IN')}</b><span>/ ${p.unit}</span></div>${button}</div></div></article>`;
+          ? `<button class="add go-cart" onclick="openCart()" aria-label="View ${p.name} in cart">View in cart <span aria-hidden="true">→</span></button>`
+          : `<button class="add" onclick="addToCart(${p.id})" aria-label="Add ${p.name} to cart">Add to cart <span aria-hidden="true">+</span></button>`;
+        const img=productImageFor(p);
+        const priceSub=p.mode==='wholesale'
+          ? `<span class="wholesale-price-note"><del>₹${p.comparePrice.toLocaleString('en-IN')}</del> <b>5% off</b> vs equivalent retail quantity</span>`
+          : `<span class="retail-price-note">Price per ${p.pack}</span>`;
+        const badge=p.mode==='wholesale'?'<span class="brand-mini bulk-badge">5% WHOLESALE SAVING</span>':'<span class="brand-mini">FARMER’S CHOICE</span>';
+        return `<article class="product panel premium-product"><div class="product-img product-media"><img class="product-photo" src="${img}" alt="${p.name} product ingredient" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('image-loaded')" onerror="this.style.display='none';this.parentElement.classList.remove('image-loaded');this.parentElement.classList.add('image-fallback')"><span class="tag">${p.cat}</span><span class="photo-fallback-icon" aria-hidden="true">${p.icon}</span></div><div class="product-body"><div class="product-meta">${badge}<span class="unit-note">${p.pack}</span></div><h3>${p.name}</h3><p>${p.desc}</p><div class="price-row"><div class="price-main"><b>₹${p.price.toLocaleString('en-IN')}</b>${priceSub}</div>${button}</div></div></article>`;
       }).join('');
     }
     function addToCart(id){
@@ -675,8 +856,39 @@
       const totalEl=document.getElementById('cartTotal'); if(totalEl) totalEl.textContent='₹'+total.toLocaleString('en-IN');
     }
     function removeCart(id){const i=cart.findIndex(x=>x.id===id);if(i<0)return;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
-    function openCart(){document.getElementById('cartDrawer').classList.add('open');updateCart()}
-    function closeCart(){document.getElementById('cartDrawer').classList.remove('open')}
+    function openCart(options={}){
+      const drawer=document.getElementById('cartDrawer');
+      if(!drawer) return;
+      const alreadyOpen=drawer.classList.contains('open');
+      if(!alreadyOpen && options.history!==false){
+        const view=getActiveViewName();
+        window.history.pushState({[FM_ROUTE_NAME]:true,view,cartOpen:true},'',window.location.href);
+      }
+      drawer.classList.add('open');
+      document.body.classList.add('cart-open');
+      document.documentElement.classList.add('cart-open');
+      updateCart();
+    }
+    function closeCart(options={}){
+      const drawer=document.getElementById('cartDrawer');
+      if(!drawer || !drawer.classList.contains('open')) return;
+      const state=window.history.state;
+      if(!options.force && !options.skipHistory && state && state[FM_ROUTE_NAME] && state.cartOpen){
+        window.history.back();
+        return;
+      }
+      if(options.skipHistory && state && state[FM_ROUTE_NAME] && state.cartOpen){
+        const view=FM_VALID_VIEWS.includes(state.view)?state.view:getActiveViewName();
+        window.history.replaceState({[FM_ROUTE_NAME]:true,view},'',routeUrl(view));
+      }
+      drawer.classList.remove('open');
+      document.body.classList.remove('cart-open');
+      document.documentElement.classList.remove('cart-open');
+    }
+    function continueShoppingFromCart(){
+      closeCart({skipHistory:true});
+      showView('buy');
+    }
     let selectedPayment='COD';
     function getDeliveryCharge(subtotal){
       if(subtotal>=500) return 0;
@@ -687,30 +899,103 @@
     }
     const GST_RATE=0.05;
     const SERVICE_FEE=5;
+    let appliedPromo=null;
+    const PROMO_RULES={
+      FASAL5:{rate:0.05,minSubtotal:199,cap:100},
+      WELCOME10:{rate:0.10,minSubtotal:499,cap:150}
+    };
+    function monthKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`;}
+    function wholesaleSpendForMonth(phone, key){
+      return getSavedOrders().filter(o=>o.orderType==='BUY' && String(o.buyerType||'').toLowerCase()==='wholesale' && String(o.phone||'')===String(phone||'') && monthKey(new Date(o.submittedAt||0))===key).reduce((sum,o)=>sum+Number(o.subtotal||o.total||0),0);
+    }
+    function tierForSpend(spend){return spend>=50000?5:spend>=40000?4:spend>=30000?3:spend>=20000?2:spend>=10000?1:0;}
+    function lastMonthKey(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return monthKey(d);}
+    function currentMonthKey(){return monthKey(new Date());}
+    function getWholesaleLoyalty(phone){
+      const currentSpend=wholesaleSpendForMonth(phone,currentMonthKey());
+      const previousSpend=wholesaleSpendForMonth(phone,lastMonthKey());
+      const currentTier=tierForSpend(currentSpend), earnedTier=tierForSpend(previousSpend);
+      const nextThreshold=currentTier>=5?50000:(currentTier+1)*10000;
+      return {currentSpend,previousSpend,currentTier,earnedTier,nextThreshold,remaining:Math.max(0,nextThreshold-currentSpend)};
+    }
+    function renderWholesaleLoyalty(){
+      const box=document.getElementById('wholesaleLoyaltyPanel');
+      const account=getCurrentAccount();
+      if(!box||!account)return;
+      const l=getWholesaleLoyalty(account.phone);
+      const pct=Math.min(100,Math.round(l.currentSpend/50000*100));
+      const monthLabel=new Date().toLocaleString('en-IN',{month:'long',year:'numeric'});
+      const benefit=l.earnedTier?`${l.earnedTier}% wholesale loyalty discount active this month`:'No monthly loyalty discount active yet';
+      const next=l.currentTier>=5?'Maximum 5% reward reached for next month.':`Spend ₹${l.remaining.toLocaleString('en-IN')} more this month to unlock ${l.currentTier+1}% off next month.`;
+      box.innerHTML=`<div class="loyalty-head"><div><span class="eyebrow">WHOLESALE REWARDS</span><h3>Monthly savings progress</h3><p>${monthLabel} · wholesale orders only</p></div><span class="loyalty-rate">${l.earnedTier}%<small>this month</small></span></div><div class="loyalty-current"><span>Wholesale order value this month</span><strong>₹${l.currentSpend.toLocaleString('en-IN')}</strong></div><div class="loyalty-track" role="progressbar" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000,l.currentSpend)}"><span style="width:${pct}%"></span></div><div class="loyalty-tiers"><span>₹10k · 1%</span><span>₹20k · 2%</span><span>₹30k · 3%</span><span>₹40k · 4%</span><span>₹50k · 5%</span></div><p class="loyalty-benefit">${benefit}. Last month's wholesale spend: ₹${l.previousSpend.toLocaleString('en-IN')}.</p><p class="loyalty-next">${next}</p><small>Rewards are based on orders saved on this device in this prototype. A production version needs server-side customer accounts and order verification.</small></div>`;
+    }
     function calculateCheckout(){
       let subtotal=0;
       cart.forEach(item=>{const p=products.find(x=>x.id===item.id);if(p) subtotal+=p.price*item.qty;});
-      const gst=Math.round(subtotal*GST_RATE);
+      const rule=appliedPromo && PROMO_RULES[appliedPromo.code] && subtotal>=PROMO_RULES[appliedPromo.code].minSubtotal ? PROMO_RULES[appliedPromo.code] : null;
+      const promoDiscount=rule?Math.min(rule.cap,Math.round(subtotal*rule.rate)):0;
+      const account=getCurrentAccount();
+      const loyaltyRate=buyMode==='wholesale'&&account?tierForSpend(wholesaleSpendForMonth(account.phone,lastMonthKey()))/100:0;
+      const loyaltyDiscount=Math.min(Math.max(0,subtotal-promoDiscount),Math.round(Math.max(0,subtotal-promoDiscount)*loyaltyRate));
+      const taxableSubtotal=Math.max(0,subtotal-promoDiscount-loyaltyDiscount);
+      const gst=Math.round(taxableSubtotal*GST_RATE);
       const delivery=getDeliveryCharge(subtotal);
       const serviceFee=subtotal?SERVICE_FEE:0;
-      const total=subtotal+gst+delivery+serviceFee;
-      return {subtotal,gst,delivery,serviceFee,total};
+      const total=taxableSubtotal+gst+delivery+serviceFee;
+      return {subtotal,promoDiscount,loyaltyDiscount,loyaltyRate,gst,delivery,serviceFee,total};
     }
-    function renderCheckout(){
+    function applyPromoCode(){
+      const field=document.getElementById('promoCodeInput');
+      const message=document.getElementById('promoMessage');
+      const code=(field?.value||'').trim().toUpperCase();
+      appliedPromo=null;
+      if(!code){if(message){message.textContent='Enter a promo code first.';message.className='promo-message error';}renderCheckout(false);return;}
+      const rule=PROMO_RULES[code];
+      if(!rule){if(message){message.textContent='That code is not valid. Try FASAL5 or WELCOME10.';message.className='promo-message error';}renderCheckout(false);return;}
+      const subtotal=cart.reduce((sum,item)=>{const p=products.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0);},0);
+      if(subtotal<rule.minSubtotal){if(message){message.textContent=`${code} requires a cart subtotal of ₹${rule.minSubtotal} or more.`;message.className='promo-message error';}renderCheckout(false);return;}
+      appliedPromo={code};
+      if(message){message.textContent=`${code} applied successfully. Your discount is calculated below.`;message.className='promo-message success';}
+      renderCheckout(false);
+      if(message){message.textContent=`${code} applied successfully. Your discount is calculated below.`;message.className='promo-message success';}
+    }
+    function removePromoCode(){
+      appliedPromo=null;
+      const field=document.getElementById('promoCodeInput');if(field)field.value='';
+      const message=document.getElementById('promoMessage');if(message){message.textContent='Promo code removed.';message.className='promo-message';}
+      renderCheckout(false);
+    }
+    function renderCheckout(translateAfter=true){
       const box=document.getElementById('checkoutItems');
-      if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty.</div>';document.getElementById('checkoutTotal').textContent='₹0';const b=document.getElementById('checkoutBreakdown');if(b)b.innerHTML='';return}
+      if(!cart.length){
+        box.innerHTML='<div class="empty">Your cart is empty.</div>';
+        document.getElementById('checkoutTotal').textContent='₹0';
+        const b=document.getElementById('checkoutBreakdown');if(b)b.innerHTML='';
+        const message=document.getElementById('promoMessage');if(message)message.textContent='';
+        if(translateAfter) translateSubtree(document.body);
+        return;
+      }
       box.innerHTML=cart.map(item=>{
-        const p=products.find(x=>x.id===item.id);
+        const p=products.find(x=>x.id===item.id);if(!p)return '';
         return `<div class="checkout-item"><span><b>${p.name}</b><small style="display:block;color:var(--muted)">${item.qty} × ₹${p.price.toLocaleString('en-IN')}</small></span><b>₹${(p.price*item.qty).toLocaleString('en-IN')}</b></div>`;
       }).join('');
       const c=calculateCheckout();
       const b=document.getElementById('checkoutBreakdown');
       if(b){
-        b.innerHTML=`<div class="charge-row"><span>Cart subtotal</span><strong>₹${c.subtotal.toLocaleString('en-IN')}</strong></div><div class="charge-row"><span>GST (5%)</span><strong>₹${c.gst.toLocaleString('en-IN')}</strong></div><div class="charge-row"><span>Delivery charge</span><strong class="${c.delivery===0?'free':''}">${c.delivery===0?'FREE':'₹'+c.delivery}</strong></div><div class="charge-row"><span>Service fee</span><strong>₹${c.serviceFee}</strong></div>`;
+        const promoRow=c.promoDiscount?`<div class="charge-row promo-charge"><span>Promo discount (${appliedPromo.code})</span><strong>−₹${c.promoDiscount.toLocaleString('en-IN')}</strong></div>`:'';
+        const loyaltyRow=c.loyaltyDiscount?`<div class="charge-row promo-charge"><span>Wholesale monthly reward (${Math.round(c.loyaltyRate*100)}%)</span><strong>−₹${c.loyaltyDiscount.toLocaleString('en-IN')}</strong></div>`:'';
+        b.innerHTML=`<div class="charge-row"><span>Cart subtotal</span><strong>₹${c.subtotal.toLocaleString('en-IN')}</strong></div>${promoRow}${loyaltyRow}<div class="charge-row"><span>GST (5% prototype estimate)</span><strong>₹${c.gst.toLocaleString('en-IN')}</strong></div><div class="charge-row"><span>Delivery charge</span><strong class="${c.delivery===0?'free':''}">${c.delivery===0?'FREE':'₹'+c.delivery}</strong></div><div class="charge-row"><span>Service fee</span><strong>₹${c.serviceFee}</strong></div>`;
+      }
+      if(appliedPromo){
+        const rule=PROMO_RULES[appliedPromo.code];
+        const msg=document.getElementById('promoMessage');
+        if(msg && !msg.textContent){msg.textContent=c.promoDiscount?`${appliedPromo.code} applied successfully.`:`${appliedPromo.code} needs a subtotal of ₹${rule.minSubtotal} or more.`;msg.className=c.promoDiscount?'promo-message success':'promo-message error';}
+        const field=document.getElementById('promoCodeInput');if(field && !field.value)field.value=appliedPromo.code;
       }
       document.getElementById('checkoutTotal').textContent='₹'+c.total.toLocaleString('en-IN');
       const note=document.getElementById('deliveryNote');
-      if(note){note.innerHTML=c.delivery===0?'🎉 Delivery is FREE on cart value of ₹500 or more.':'Add ₹'+Math.max(0,500-c.subtotal).toLocaleString('en-IN')+' more to get FREE delivery.';}
+      if(note){note.textContent=c.delivery===0?'🎉 Delivery is FREE on cart value of ₹500 or more.':'Add ₹'+Math.max(0,500-c.subtotal).toLocaleString('en-IN')+' more to get FREE delivery.';}
+      if(translateAfter) translateSubtree(document.body);
     }
     function selectPayment(method){
       selectedPayment=method;
@@ -763,12 +1048,18 @@
       const title=document.getElementById('accountMenuTitle');
       const sub=document.getElementById('accountMenuSub');
       if(!title||!sub) return;
+      const desktopTitle=document.getElementById('desktopAccountTitle');
+      const desktopAvatar=document.getElementById('desktopAccountAvatar');
       if(account){
         title.textContent='Hi, '+account.name;
         sub.textContent='My account • Logged in';
+        if(desktopTitle) desktopTitle.textContent=account.name.split(/\s+/)[0];
+        if(desktopAvatar) desktopAvatar.textContent=getInitials(account.name);
       }else{
         title.textContent='Sign up / Login';
         sub.textContent='Account required to place orders';
+        if(desktopTitle) desktopTitle.textContent='Login / Sign up';
+        if(desktopAvatar) desktopAvatar.textContent='👤';
       }
     }
     function updateAccountUI(){
@@ -798,6 +1089,7 @@
         if(continueBtn) continueBtn.style.display='none';
       }
       updateMenuAccount();
+      if(account) renderWholesaleLoyalty();
     }
     function setPendingAction(action){
       try{localStorage.setItem('fasalMandiPendingAction',action)}catch(e){}
@@ -870,13 +1162,15 @@
 
     function checkout(){
       if(!cart.length){toast('Your cart is empty');return}
-      if(!requireLogin('checking out','checkout')) return;
-      closeCart(); renderCheckout();
-      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-      document.getElementById('checkoutView').classList.add('active');
-      document.querySelector('main').style.minHeight='0';
-      window.scrollTo(0,0); document.documentElement.scrollTop=0; document.body.scrollTop=0;
-      setTimeout(()=>window.scrollTo(0,0),50);
+      closeCart({skipHistory:true});
+      if(!getCurrentAccount()){
+        setPendingAction('checkout');
+        requireLogin('checking out','checkout');
+        return;
+      }
+      renderCheckout();
+      showView('checkout');
+      window.scrollTo({top:0,behavior:'auto'});
     }
     function placeBuyOrder(){
       if(!requireLogin('placing a Buy order','checkout')) return;
@@ -888,14 +1182,15 @@
       if(!cart.length){toast('Your cart is empty');return}
       const items=cart.map(item=>{
         const p=products.find(x=>x.id===item.id);
-        return {productId:p.id,name:p.name,quantity:item.qty,unit:p.unit,price:p.price};
+        return {productId:p.id,name:`${buyMode==='wholesale'?'WHOLESALE':'RETAIL'} · ${p.name} (${p.pack})`,quantity:item.qty,unit:p.unit,price:p.price,buyerType:p.mode,pack:p.pack};
       });
       const totals=calculateCheckout();
       const orderId='BUY-'+new Date().getFullYear()+'-'+Math.floor(100000+Math.random()*900000);
       const data={
-        orderType:'BUY',orderId,customerName:name,phone,address,
-        paymentMethod:selectedPayment,items,total:totals.total,subtotal:totals.subtotal,
+        orderType:'BUY',buyerType:buyMode,orderId,customerName:name,phone,address,
+        paymentMethod:selectedPayment,buyerType:buyMode,items,total:totals.total,subtotal:totals.subtotal,
         gst:totals.gst,deliveryCharge:totals.delivery,serviceFee:totals.serviceFee,
+        promoCode:appliedPromo?appliedPromo.code:'',promoDiscount:totals.promoDiscount,
         submittedAt:new Date().toISOString()
       };
       try{
@@ -905,7 +1200,7 @@
       if(GOOGLE_SHEET_WEB_APP_URL && !GOOGLE_SHEET_WEB_APP_URL.includes('PASTE_YOUR_')){
         try{fetch(GOOGLE_SHEET_WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),keepalive:true});}catch(e){}
       }
-      cart=[];updateCart();
+      cart=[];appliedPromo=null;updateCart();
       alert(`Order ${orderId} placed successfully!\\nPayment: ${selectedPayment==='COD'?'Cash on Delivery':'UPI (online payment setup pending)'}`);
       document.getElementById('buyerName').value='';
       document.getElementById('buyerPhone').value='';
@@ -913,9 +1208,619 @@
       showView('home');
     }
 
-    document.addEventListener('DOMContentLoaded',()=>{getCurrentAccount();renderProductOptions();populateVarieties();renderFilters();renderProducts();updateCart();updateAccountUI();renderOrderHistory();const d=new Date();d.setDate(d.getDate()+3);document.getElementById('pickupDate').min=new Date().toISOString().slice(0,10);document.getElementById('pickupDate').value=d.toISOString().slice(0,10)})
+
+    // Basic free interface translations. Product names remain recognizable while the main UI changes language.
+    let currentLanguage='en';
+    const FM_TEXT_ORIGINALS=new WeakMap();
+    const FM_ATTR_ORIGINALS=new WeakMap();
+    const FM_TRANSLATIONS={
+      bn:{
+        "Paddy":"ধান","Wheat":"গম","Mustard":"সরষে","Unmilled paddy grains":"খোসাসহ ধানের দানা","Harvested wheat grains":"গমের দানা","Mustard seeds for oil":"তেল তৈরির সর্ষের দানা","What do you want to sell?":"আপনি কী বিক্রি করতে চান?","Select the grain you currently have ready.":"আপনার কাছে বিক্রির জন্য যে ফসল প্রস্তুত আছে, সেটি বেছে নিন।","Fair-price grain procurement • Pickup in 2–3 days • Farmer-first marketplace":"ন্যায্য দামে শস্য সংগ্রহ • ২–৩ দিনে সংগ্রহ • কৃষক-প্রথম বাজার",
+        "Shop products":"পণ্য কিনুন","Sell grain":"শস্য বিক্রি","My orders":"আমার অর্ডার","Login / Sign up":"লগইন / সাইন আপ","Sign up / Login":"সাইন আপ / লগইন","Account required to place orders":"অর্ডার করতে অ্যাকাউন্ট প্রয়োজন","Buy Products":"পণ্য কিনুন","Order History":"অর্ডারের ইতিহাস","Your orders & requests":"আপনার অর্ডার ও অনুরোধ","Cart":"কার্ট","Language / ভাষা":"ভাষা নির্বাচন","Choose your preferred language":"আপনার পছন্দের ভাষা বেছে নিন",
+        "🌾 Welcome to Fasal Mandi":"🌾 ফসল মান্ডিতে স্বাগতম","From your field to a fairer market.":"আপনার খেত থেকে আরও ন্যায্য বাজারে।","Farmers can list paddy, wheat or mustard. Our team checks the produce, arranges pickup within 2–3 days and confirms a transparent, market-linked offer. These crops are then processed into rice, atta, mustard oil and useful by-products for buyers.":"কৃষকরা ধান, গম বা সর্ষে বিক্রির জন্য তালিকাভুক্ত করতে পারেন। আমাদের দল ফসল যাচাই করে, ২–৩ দিনের মধ্যে সংগ্রহের ব্যবস্থা করে এবং বাজারভিত্তিক স্বচ্ছ প্রস্তাব জানায়।",
+        "Direct farmer procurement":"সরাসরি কৃষকের কাছ থেকে সংগ্রহ","Quality checked":"গুণমান যাচাই করা","Fast pickup":"দ্রুত সংগ্রহ","Farmer's Choice products":"ফার্মার্স চয়েস পণ্য","For farmers":"কৃষকদের জন্য","For customers & buyers":"ক্রেতাদের জন্য","Sell":"বিক্রি করুন","Buy":"কিনুন","List paddy, wheat or mustard":"ধান, গম বা সর্ষে তালিকাভুক্ত করুন","Shop rice, atta, mustard oil & by-products":"চাল, আটা, সর্ষের তেল ও উপজাত কিনুন",
+        "Shop Farmer's Choice":"ফার্মার্স চয়েস কিনুন","Rice, atta, mustard oil and crop by-products from paddy, wheat and mustard.":"ধান, গম ও সর্ষে থেকে তৈরি চাল, আটা, সর্ষের তেল ও কৃষিজ উপজাত।","View cart":"কার্ট দেখুন","CHOOSE YOUR SHOPPING TYPE":"কেনাকাটার ধরন বেছে নিন","Shopping for home or business?":"বাড়ি নাকি ব্যবসার জন্য কিনছেন?","Choose the pack size that suits you. Wholesale packs are larger and priced 5% lower than the equivalent retail quantity.":"আপনার প্রয়োজন অনুযায়ী প্যাক বেছে নিন। হোলসেল প্যাক বড় এবং সমপরিমাণ রিটেলের তুলনায় ৫% কম দামে।","Retail":"রিটেল","For homes & everyday shopping":"বাড়ি ও দৈনন্দিন কেনাকাটার জন্য","Wholesale":"হোলসেল","For shops, hotels & bulk buyers":"দোকান, হোটেল ও বড় ক্রেতাদের জন্য","5% OFF":"৫% ছাড়","All":"সব","Rice":"চাল","Flour":"আটা","Oil":"তেল","Seeds":"বীজ","By-products":"উপজাত","Search rice, atta, mustard oil, seed, bran...":"চাল, আটা, সর্ষের তেল, বীজ, ভুসি খুঁজুন...","Add to cart":"কার্টে যোগ করুন","View in cart":"কার্ট দেখুন","No products found. Try another search or category.":"কোনও পণ্য পাওয়া যায়নি। অন্য শব্দ বা বিভাগ দিয়ে খুঁজুন।",
+        "Back to home":"হোমে ফিরুন","Back":"ফিরে যান","What do you want to sell?":"আপনি কী বিক্রি করতে চান?","Select the grain you currently have ready.":"আপনার কাছে যে শস্য বিক্রির জন্য প্রস্তুত, সেটি বেছে নিন।","Continue →":"এগিয়ে যান →","Tell us about your grain":"আপনার শস্য সম্পর্কে জানান","These details help us prepare the right procurement offer.":"এই তথ্য সংগ্রহের উপযুক্ত প্রস্তাব দিতে সাহায্য করবে।","Variety":"জাত","Quantity":"পরিমাণ","Harvest / stock status":"ফসল / মজুতের অবস্থা","Expected price (optional)":"প্রত্যাশিত দাম (ঐচ্ছিক)","Extra notes (optional)":"অতিরিক্ত তথ্য (ঐচ্ছিক)","Where should we collect it?":"কোথা থেকে সংগ্রহ করব?","Farmer name":"কৃষকের নাম","Mobile number":"মোবাইল নম্বর","Village / area":"গ্রাম / এলাকা","Preferred pickup date":"পছন্দের সংগ্রহের তারিখ","Pickup landmark":"চেনার জায়গা","Place pickup request":"সংগ্রহের অনুরোধ পাঠান","Order history":"অর্ডারের ইতিহাস","Complete your order":"আপনার অর্ডার সম্পূর্ণ করুন","Choose delivery details and your preferred payment method.":"ডেলিভারির তথ্য ও পছন্দের পেমেন্ট পদ্ধতি বেছে নিন।","Delivery details":"ডেলিভারির তথ্য","Customer name":"ক্রেতার নাম","Delivery address":"ডেলিভারির ঠিকানা","Payment method":"পেমেন্ট পদ্ধতি","💵 Cash on Delivery":"💵 ক্যাশ অন ডেলিভারি","Pay when your order is delivered.":"পণ্য পৌঁছালে পেমেন্ট করুন।","📱 UPI":"📱 ইউপিআই","Pay online using a UPI app.":"ইউপিআই অ্যাপ দিয়ে অনলাইনে পেমেন্ট করুন।","Continue shopping":"কেনাকাটা চালিয়ে যান","Place order":"অর্ডার দিন","Your order":"আপনার অর্ডার","Review your selected Farmer's Choice products.":"আপনার বেছে নেওয়া ফার্মার্স চয়েস পণ্য দেখুন।","Cart subtotal":"কার্টের মোট দাম","GST (5% prototype estimate)":"GST (প্রাথমিক ৫% হিসাব)","Delivery charge":"ডেলিভারি চার্জ","Service fee":"সার্ভিস ফি","Grand total":"সর্বমোট","FREE":"বিনামূল্যে","Have a promo code?":"প্রোমো কোড আছে?","Enter a code to save on this order.":"অর্ডারে ছাড় পেতে কোড লিখুন।","Apply":"প্রয়োগ করুন","Enter promo code":"প্রোমো কোড লিখুন","Try":"ব্যবহার করে দেখুন","Your cart is empty":"আপনার কার্ট খালি","Add products to unlock free delivery":"ফ্রি ডেলিভারি পেতে পণ্য যোগ করুন"
+      },
+      hi:{
+        "Paddy":"धान","Wheat":"गेहूँ","Mustard":"सरसों","Unmilled paddy grains":"धान के दाने","Harvested wheat grains":"गेहूँ के दाने","Mustard seeds for oil":"सरसों के बीज","What do you want to sell?":"आप क्या बेचना चाहते हैं?","Select the grain you currently have ready.":"बिक्री के लिए तैयार फसल चुनें।","Fair-price grain procurement • Pickup in 2–3 days • Farmer-first marketplace":"उचित मूल्य पर अनाज खरीद • 2–3 दिनों में पिकअप • किसान-प्रथम बाज़ार",
+        "Shop products":"उत्पाद खरीदें","Sell grain":"अनाज बेचें","My orders":"मेरे ऑर्डर","Login / Sign up":"लॉगिन / साइन अप","Sign up / Login":"साइन अप / लॉगिन","Account required to place orders":"ऑर्डर के लिए अकाउंट ज़रूरी है","Buy Products":"उत्पाद खरीदें","Order History":"ऑर्डर इतिहास","Your orders & requests":"आपके ऑर्डर और अनुरोध","Cart":"कार्ट","Language / ভাষা":"भाषा चुनें","Choose your preferred language":"अपनी पसंदीदा भाषा चुनें",
+        "🌾 Welcome to Fasal Mandi":"🌾 फसल मंडी में आपका स्वागत है","From your field to a fairer market.":"आपके खेत से अधिक उचित बाज़ार तक।","Farmers can list paddy, wheat or mustard. Our team checks the produce, arranges pickup within 2–3 days and confirms a transparent, market-linked offer. These crops are then processed into rice, atta, mustard oil and useful by-products for buyers.":"किसान धान, गेहूँ या सरसों बिक्री के लिए दर्ज कर सकते हैं। हमारी टीम उपज की जाँच करती है, 2–3 दिनों में पिकअप की व्यवस्था करती है और बाज़ार से जुड़ा पारदर्शी प्रस्ताव देती है।",
+        "Direct farmer procurement":"सीधे किसानों से खरीद","Quality checked":"गुणवत्ता जाँची गई","Fast pickup":"तेज़ पिकअप","Farmer's Choice products":"फार्मर्स चॉइस उत्पाद","For farmers":"किसानों के लिए","For customers & buyers":"ग्राहकों और खरीदारों के लिए","Sell":"बेचें","Buy":"खरीदें","List paddy, wheat or mustard":"धान, गेहूँ या सरसों दर्ज करें","Shop rice, atta, mustard oil & by-products":"चावल, आटा, सरसों तेल और उप-उत्पाद खरीदें",
+        "Shop Farmer's Choice":"फार्मर्स चॉइस खरीदें","Rice, atta, mustard oil and crop by-products from paddy, wheat and mustard.":"धान, गेहूँ और सरसों से बने चावल, आटा, सरसों तेल और कृषि उप-उत्पाद।","View cart":"कार्ट देखें","CHOOSE YOUR SHOPPING TYPE":"खरीद का प्रकार चुनें","Shopping for home or business?":"घर के लिए या व्यवसाय के लिए?","Choose the pack size that suits you. Wholesale packs are larger and priced 5% lower than the equivalent retail quantity.":"अपनी ज़रूरत के अनुसार पैक चुनें। थोक पैक बड़े हैं और समान खुदरा मात्रा से 5% कम कीमत पर हैं।","Retail":"खुदरा","For homes & everyday shopping":"घर और रोज़मर्रा की खरीदारी","Wholesale":"थोक","For shops, hotels & bulk buyers":"दुकान, होटल और बड़े खरीदार","5% OFF":"5% छूट","All":"सभी","Rice":"चावल","Flour":"आटा","Oil":"तेल","Seeds":"बीज","By-products":"उप-उत्पाद","Search rice, atta, mustard oil, seed, bran...":"चावल, आटा, सरसों तेल, बीज, चोकर खोजें...","Add to cart":"कार्ट में डालें","View in cart":"कार्ट देखें","No products found. Try another search or category.":"कोई उत्पाद नहीं मिला। दूसरा शब्द या श्रेणी आज़माएँ।",
+        "Back to home":"होम पर जाएँ","Back":"वापस","What do you want to sell?":"आप क्या बेचना चाहते हैं?","Select the grain you currently have ready.":"बेचने के लिए तैयार अनाज चुनें।","Continue →":"आगे बढ़ें →","Tell us about your grain":"अपने अनाज के बारे में बताएँ","These details help us prepare the right procurement offer.":"इन विवरणों से सही खरीद प्रस्ताव तैयार होगा।","Variety":"किस्म","Quantity":"मात्रा","Harvest / stock status":"फसल / स्टॉक की स्थिति","Expected price (optional)":"अपेक्षित कीमत (वैकल्पिक)","Extra notes (optional)":"अतिरिक्त जानकारी (वैकल्पिक)","Where should we collect it?":"पिकअप कहाँ से करना है?","Farmer name":"किसान का नाम","Mobile number":"मोबाइल नंबर","Village / area":"गाँव / क्षेत्र","Preferred pickup date":"पसंदीदा पिकअप तिथि","Pickup landmark":"नज़दीकी पहचान","Place pickup request":"पिकअप अनुरोध भेजें","Order history":"ऑर्डर इतिहास","Complete your order":"अपना ऑर्डर पूरा करें","Choose delivery details and your preferred payment method.":"डिलीवरी विवरण और पसंदीदा भुगतान तरीका चुनें।","Delivery details":"डिलीवरी विवरण","Customer name":"ग्राहक का नाम","Delivery address":"डिलीवरी पता","Payment method":"भुगतान का तरीका","💵 Cash on Delivery":"💵 डिलीवरी पर भुगतान","Pay when your order is delivered.":"सामान मिलने पर भुगतान करें।","📱 UPI":"📱 यूपीआई","Pay online using a UPI app.":"UPI ऐप से ऑनलाइन भुगतान करें।","Continue shopping":"खरीदारी जारी रखें","Place order":"ऑर्डर दें","Your order":"आपका ऑर्डर","Review your selected Farmer's Choice products.":"चुने गए फार्मर्स चॉइस उत्पाद देखें।","Cart subtotal":"कार्ट का उप-योग","GST (5% prototype estimate)":"GST (अनुमानित 5%)","Delivery charge":"डिलीवरी शुल्क","Service fee":"सेवा शुल्क","Grand total":"कुल राशि","FREE":"मुफ़्त","Have a promo code?":"प्रोमो कोड है?","Enter a code to save on this order.":"इस ऑर्डर पर छूट के लिए कोड डालें।","Apply":"लागू करें","Enter promo code":"प्रोमो कोड दर्ज करें","Your cart is empty":"आपका कार्ट खाली है","Add products to unlock free delivery":"मुफ़्त डिलीवरी पाने के लिए उत्पाद जोड़ें"
+      }
+    };
+    function translatedText(original){
+      const clean=String(original).trim();
+      return (FM_TRANSLATIONS[currentLanguage]&&FM_TRANSLATIONS[currentLanguage][clean])||clean;
+    }
+    function translateTextNode(node){
+      if(!FM_TEXT_ORIGINALS.has(node)) FM_TEXT_ORIGINALS.set(node,node.nodeValue);
+      const original=FM_TEXT_ORIGINALS.get(node);
+      const clean=original.trim();
+      const translated=currentLanguage==='en'?clean:translatedText(clean);
+      const leading=(original.match(/^\s*/)||[''])[0], trailing=(original.match(/\s*$/)||[''])[0];
+      const next=leading+translated+trailing;
+      if(node.nodeValue!==next) node.nodeValue=next;
+    }
+    function translateAttributes(root=document.body){
+      const els=[];
+      if(root.nodeType===1 && root.matches && root.matches('[placeholder],[aria-label],[title]'))els.push(root);
+      if(root.querySelectorAll) els.push(...root.querySelectorAll('[placeholder],[aria-label],[title]'));
+      els.forEach(el=>['placeholder','aria-label','title'].forEach(attr=>{
+        if(!el.hasAttribute(attr))return;
+        let store=FM_ATTR_ORIGINALS.get(el);if(!store){store={};FM_ATTR_ORIGINALS.set(el,store);}
+        if(!(attr in store))store[attr]=el.getAttribute(attr);
+        const original=store[attr];const clean=original.trim();
+        el.setAttribute(attr,currentLanguage==='en'?original:((FM_TRANSLATIONS[currentLanguage]&&FM_TRANSLATIONS[currentLanguage][clean])||original));
+      }));
+    }
+    function translateSubtree(root=document.body){
+      if(!root)return;
+      const visit=node=>{
+        if(node.nodeType===3){translateTextNode(node);return;}
+        if(node.nodeType!==1 && node.nodeType!==9 && node.nodeType!==11)return;
+        if(node.nodeType===1 && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.tagName))return;
+        Array.from(node.childNodes||[]).forEach(visit);
+      };
+      visit(root);translateAttributes(root);
+    }
+    function setLanguage(lang){
+      currentLanguage=['en','bn','hi'].includes(lang)?lang:'en';
+      try{localStorage.setItem('fasalMandiLanguage',currentLanguage);}catch(e){}
+      document.documentElement.lang=currentLanguage==='bn'?'bn':currentLanguage==='hi'?'hi':'en';
+      const select=document.getElementById('languageSelect');if(select)select.value=currentLanguage;
+      translateSubtree(document.body);
+      closeMobileMenu();
+      toast(currentLanguage==='bn'?'ভাষা পরিবর্তন করা হয়েছে':currentLanguage==='hi'?'भाषा बदल दी गई':'Language updated');
+    }
+
+    document.addEventListener('DOMContentLoaded',()=>{initializeFasalMandiHistory();getCurrentAccount();renderProductOptions();populateVarieties();renderBuyerMode();renderFilters();renderProducts();updateCart();updateAccountUI();renderOrderHistory();const d=new Date();d.setDate(d.getDate()+3);document.getElementById('pickupDate').min=new Date().toISOString().slice(0,10);document.getElementById('pickupDate').value=d.toISOString().slice(0,10);const savedLanguage=(()=>{try{return localStorage.getItem('fasalMandiLanguage')||'en'}catch(e){return 'en'}})();currentLanguage='en';translateSubtree(document.body);if(savedLanguage!=='en')setLanguage(savedLanguage);const languageObserver=new MutationObserver(mutations=>{if(currentLanguage==='en')return;mutations.forEach(m=>m.addedNodes.forEach(node=>translateSubtree(node)));});languageObserver.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',e=>{const nav=document.querySelector('.navlinks');const menu=document.querySelector('.menu');if(nav&&nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))closeMobileMenu()});window.addEventListener('resize',()=>{closeMobileMenu()})})
   </script>
 
-<footer class="founder-footer"><div class="founder-card"><div class="founder-badge">FM</div><div class="founder-content"><p class="founder-label">ABOUT THE FOUNDER</p><h2>Built by Asikur Rahaman</h2><p>Fasal Mandi is built with a simple goal: to help farmers get a fair, transparent price for their agricultural products and connect them with better markets.</p><div class="founder-contact"><a href="mailto:asikur591@gmail.com">✉ asikur591@gmail.com</a><a href="tel:+917908059105">☎ +91 79080 59105</a></div><a class="founder-about-btn" href="https://asikurrahaman1.github.io" target="_blank" rel="noopener">ⓘ Know more about the founder</a></div></div><p class="footer-copy">© 2026 Fasal Mandi · Farmer first, fairer markets.</p></footer><style>.founder-footer{margin-top:60px;padding:28px 20px 22px;background:#10281d;color:#fff}.founder-card{max-width:1050px;margin:auto;display:flex;gap:20px;align-items:center}.founder-badge{width:58px;height:58px;flex:0 0 58px;border-radius:16px;background:#d9a441;color:#10281d;display:grid;place-items:center;font-weight:800;font-size:20px}.founder-label{margin:0 0 5px;font-size:11px;letter-spacing:1.5px;opacity:.7}.founder-content h2{margin:0 0 8px;font-size:22px}.founder-content p{margin:0 0 12px;line-height:1.55;color:#dce8df}.founder-contact{display:flex;gap:18px;flex-wrap:wrap}.founder-contact a{color:#fff;text-decoration:none;font-weight:600}.founder-about-btn{margin-top:0;color:#173d24!important}.footer-copy{max-width:1050px;margin:20px auto 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#aebfb3}@media(max-width:600px){.founder-card{align-items:flex-start}.founder-content h2{font-size:19px}.founder-contact{gap:10px;flex-direction:column}}</style>
+<footer class="founder-footer"><div class="founder-card"><div class="founder-badge">FM</div><div class="founder-content"><p class="founder-label">ABOUT THE FOUNDER</p><h2>Built by Asikur Rahaman</h2><p>Fasal Mandi is built with a simple goal: to help farmers get a fair, transparent price for their agricultural products and connect them with better markets.</p><div class="founder-contact"><a href="mailto:asikur591@gmail.com">✉ asikur591@gmail.com</a><a href="tel:+917908059105">☎ +91 79080 59105</a></div><a class="founder-about-btn" href="https://asikurrahaman1.github.io" target="_blank" rel="noopener">ⓘ Know more about the founder</a></div></div><p class="footer-copy">© 2026 Fasal Mandi · Farmer first, fairer markets.</p></footer>
+<style>
+/* V21 grain product photos and wholesale loyalty profile */
+#sellView .choice-grid .option{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;column-gap:15px;align-items:center;min-height:108px;padding:10px 14px;text-align:left}
+#sellView .choice-grid .option .crop-photo{object-position:center;grid-column:1;grid-row:1/3;width:88px;height:84px;object-fit:cover;border-radius:12px;background:#eef3e9;display:block}
+#sellView .choice-grid .option b{min-width:0;overflow-wrap:anywhere;grid-column:2;grid-row:1;font-size:17px;margin:0 0 4px}
+#sellView .choice-grid .option span:last-child{min-width:0;overflow-wrap:anywhere;grid-column:2;grid-row:2;line-height:1.45;font-size:13px}
+.loyalty-panel{margin-top:22px;padding:22px;border:1px solid #dfe8dc;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f4f8ef 100%);color:#243b2b}
+.loyalty-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.loyalty-head h3{font-size:20px;margin:7px 0 3px}.loyalty-head p{margin:0;color:#6d7b70;font-size:13px}.loyalty-rate{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#20583a;color:#fff;font-size:23px;font-weight:850}.loyalty-rate small{font-size:9px;font-weight:650;margin-top:-13px}.loyalty-current{display:flex;justify-content:space-between;gap:10px;margin-top:20px;font-size:13px;color:#617266}.loyalty-current strong{font-size:18px;color:#1f3b2b}.loyalty-track{height:10px;border-radius:99px;background:#e1e9dd;overflow:hidden;margin-top:12px}.loyalty-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#245b3b,#9abb5b);transition:width .25s}.loyalty-tiers{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#627263}.loyalty-benefit{margin:18px 0 5px;font-weight:750;font-size:13px}.loyalty-next{margin:0 0 12px;color:#326342;font-size:13px;font-weight:700}.loyalty-panel>small{display:block;line-height:1.5;color:#758075;font-size:10px}
+@media(max-width:520px){#sellView .choice-grid .option{grid-template-columns:74px minmax(0,1fr);min-height:96px;padding:9px 10px;gap:11px}#sellView .choice-grid .option .crop-photo{width:74px;height:76px}#sellView .choice-grid .option b{font-size:15px}#sellView .choice-grid .option span:last-child{font-size:12px}.loyalty-panel{padding:16px}.loyalty-head h3{font-size:17px}.loyalty-current{font-size:12px}.loyalty-current strong{font-size:16px}}
+</style>
+<style>.founder-footer{margin-top:60px;padding:28px 20px 22px;background:#10281d;color:#fff}.founder-card{max-width:1050px;margin:auto;display:flex;gap:20px;align-items:center}.founder-badge{width:58px;height:58px;flex:0 0 58px;border-radius:16px;background:#d9a441;color:#10281d;display:grid;place-items:center;font-weight:800;font-size:20px}.founder-label{margin:0 0 5px;font-size:11px;letter-spacing:1.5px;opacity:.7}.founder-content h2{margin:0 0 8px;font-size:22px}.founder-content p{margin:0 0 12px;line-height:1.55;color:#dce8df}.founder-contact{display:flex;gap:18px;flex-wrap:wrap}.founder-contact a{color:#fff;text-decoration:none;font-weight:600}.founder-about-btn{margin-top:0;color:#173d24!important}.footer-copy{max-width:1050px;margin:20px auto 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#aebfb3}@media(max-width:600px){.founder-card{align-items:flex-start}.founder-content h2{font-size:19px}.founder-contact{gap:10px;flex-direction:column}}
+
+/* V15: stable cart sheet; prevent background page movement on touch screens */
+html.cart-open,body.cart-open{overflow:hidden!important;overscroll-behavior:none!important}
+.cart-drawer{position:fixed!important;inset:0!important;overflow:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y}
+.cart-drawer .shade{position:absolute;inset:0;touch-action:none}
+.cart-drawer .drawer{display:flex;flex-direction:column;min-height:0;overscroll-behavior:contain;touch-action:pan-y}
+.cart-drawer .drawer-head,.cart-drawer .cart-progress,.cart-drawer .cart-footer{flex:0 0 auto}
+.cart-drawer .cart-items{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.cart-drawer .cart-footer{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:650px){
+  .cart-drawer .drawer{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height: min(82dvh,760px)!important;max-height:82dvh!important;min-height:430px!important;box-sizing:border-box!important;border-radius:26px 26px 0 0!important;padding:18px 16px max(12px,env(safe-area-inset-bottom))!important;overflow:hidden!important;transform:translateZ(0);will-change:auto}
+  .cart-drawer .drawer-head{padding-bottom:12px}
+  .cart-drawer .cart-progress{margin:12px 0 0;padding:11px 12px}
+  .cart-drawer .cart-items{max-height:none!important;margin:12px 0;min-height:70px;padding-bottom:8px}
+  .cart-drawer .cart-footer{padding-top:12px;background:#fffdf8!important}
+  .cart-drawer .cart-footer-actions{display:flex!important;margin-bottom:8px}
+  .cart-drawer .continue-cart{padding:10px 12px}
+  .cart-drawer .total{font-size:17px;margin-bottom:7px}
+  .cart-drawer .cart-footer-note{font-size:10px;margin:5px 0 8px}
+  .cart-drawer .checkout{min-height:50px;padding:13px}
+}
+@media(max-height:600px) and (max-width:650px){.cart-drawer .drawer{height:90dvh!important;max-height:90dvh!important;min-height:0!important}.cart-drawer .cart-progress{padding:8px 10px}.cart-drawer .cart-footer-actions{display:none!important}}
+
+</style>
+<style>
+
+/* V12 premium visual refresh — presentation only; existing app logic preserved */
+:root{
+ --bg:#f5f7ef;--card:#fffdf8;--ink:#17291e;--muted:#65756a;
+ --primary:#1e5637;--primary-dark:#123d28;--secondary:#e8f0e2;
+ --accent:#d8aa52;--line:#dfe7dc;--shadow:0 24px 65px rgba(18,48,30,.10);
+ --radius:26px;--max:1220px;
+}
+html{scroll-padding-top:100px}
+body{background:linear-gradient(180deg,#f5f8f1 0%,#f9f8f0 50%,#f1f6ed 100%);color:var(--ink);letter-spacing:-.01em}
+.topbar{background:linear-gradient(90deg,#123b29,#20583a 55%,#153d2b);color:#f8f4e8;letter-spacing:.045em;font-size:12px}
+header{background:rgba(250,252,246,.94);border-bottom:1px solid rgba(30,86,55,.12);box-shadow:0 8px 28px rgba(20,54,34,.05);backdrop-filter:blur(16px)}
+header nav{min-height:82px}
+.brand-text{font-weight:850;letter-spacing:-.045em}
+.brand-text small{letter-spacing:.16em;text-transform:uppercase;font-size:10px}
+.logo{box-shadow:0 12px 28px rgba(30,86,55,.18)}
+button,.choice-btn,.header-cart-btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+button:active,.choice-btn:active{transform:scale(.985)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(216,170,82,.7);outline-offset:3px}
+h1,h2,.section-title,.hero h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+h1{line-height:1.03}
+.hero{padding-top:58px;padding-bottom:48px}
+.hero-grid{gap:clamp(24px,4vw,54px)}
+.eyebrow{background:#e8f1e3;color:#23583a;border:1px solid #d7e6d0;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,5.2vw,68px);max-width:740px;color:#17291e}
+.hero p{font-size:18px;line-height:1.8}
+.pill-row span,.mini-badge{border-radius:999px}
+.hero-visual{border-radius:34px;background:radial-gradient(circle at 85% 15%,rgba(216,170,82,.25),transparent 26%),linear-gradient(145deg,#e8f0df,#d6e7cf 60%,#f7f4e7);border:1px solid #d8e5d1;box-shadow:0 28px 70px rgba(28,74,43,.13)}
+.hero-visual:after{content:"";position:absolute;inset:auto -50px -95px auto;width:280px;height:280px;border:1px solid rgba(30,86,55,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.14),0 0 0 58px rgba(255,255,255,.12);pointer-events:none}
+.choice-btn{border-radius:23px!important;border:1px solid #dce7d8!important;box-shadow:0 12px 28px rgba(23,55,34,.06)}
+.choice-btn:hover{transform:translateY(-3px);box-shadow:0 18px 35px rgba(23,55,34,.12)}
+section{scroll-margin-top:100px}
+.section-heading h2,.section-title{font-size:clamp(30px,4vw,46px);line-height:1.08}
+.section-heading p,.section-subtitle{line-height:1.7}
+.card,.panel,.sell-panel,.checkout-panel,.history-panel{border-radius:28px!important;border:1px solid rgba(30,86,55,.12)!important;box-shadow:0 16px 42px rgba(28,60,38,.06)}
+.products{gap:20px}
+.product-card{border-radius:26px!important;overflow:hidden;border:1px solid #e0e8db!important;box-shadow:0 12px 32px rgba(20,48,30,.06);transition:transform .2s ease,box-shadow .2s ease}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(20,48,30,.12)}
+.product-art,.product-image,.product-visual{border-radius:0!important}
+.product-body{padding:20px}
+.product-body h3{font-size:19px;letter-spacing:-.025em;line-height:1.25}
+.product-body p{line-height:1.55}
+button.primary,.primary-btn,.checkout,.btn-primary,.choice-btn.primary{background:linear-gradient(135deg,#286743,#174b30)!important;color:white!important;box-shadow:0 9px 22px rgba(30,86,55,.18)}
+button.primary:hover,.primary-btn:hover,.checkout:hover,.btn-primary:hover{background:linear-gradient(135deg,#174b30,#103821)!important;box-shadow:0 12px 26px rgba(30,86,55,.24)}
+button.secondary,.btn-secondary{border:1px solid #d7e3d3!important;background:#fffdf8!important;color:#24583a!important}
+.header-cart-btn{border:1px solid #dbe5d7!important;background:#fffdf8!important;border-radius:16px!important;box-shadow:0 8px 22px rgba(20,48,30,.07)}
+.header-cart-btn:hover{box-shadow:0 12px 28px rgba(20,48,30,.13);transform:translateY(-1px)}
+.menu{border-radius:16px!important;border:1px solid #dbe5d7!important;background:#fffdf8!important}
+.navlinks{border:1px solid #e2e9de!important;box-shadow:0 24px 60px rgba(17,43,27,.18)!important;border-radius:24px!important}
+.menu-link{border-radius:16px!important}
+.menu-link:hover{background:#f1f6ed!important}
+.search-box input,.field input,.field select,.field textarea,input,select,textarea{border-radius:14px}
+input,select,textarea{border-color:#dce6d8!important}
+.steps .step,.step{border-radius:22px!important;border:1px solid #e0e8dc!important;background:rgba(255,255,255,.86)}
+.order-steps{gap:18px}
+.photo-grid img,.photo-card{border-radius:24px!important}
+.cart-panel,.cart-drawer,.cart-sheet{border-radius:28px 28px 0 0!important}
+.cart-item{border:1px solid #e2e9de!important;border-radius:20px!important;background:#fffdf8!important;padding:14px!important}
+.cart-footer{border-top:1px solid #e2e9de!important;background:linear-gradient(180deg,rgba(255,253,248,.96),#fffdf8)!important;padding-top:18px!important}
+.cart-qty button{width:34px;height:34px;border-radius:11px!important;border:1px solid #dce6d8!important;background:#fff!important}
+.founder-footer{margin-top:70px;padding:58px 22px 24px;background:radial-gradient(circle at 90% 0%,rgba(216,170,82,.16),transparent 28%),linear-gradient(135deg,#0d2d20,#123d2a 55%,#0b281c);color:#fff;position:relative;overflow:hidden}
+.founder-footer:before{content:"";position:absolute;left:-90px;top:-140px;width:330px;height:330px;border:1px solid rgba(232,240,226,.12);border-radius:50%;box-shadow:0 0 0 35px rgba(232,240,226,.035),0 0 0 75px rgba(232,240,226,.025);pointer-events:none}
+.founder-card{position:relative;max-width:1120px;gap:26px;align-items:flex-start;padding:30px;border:1px solid rgba(255,255,255,.13);border-radius:28px;background:rgba(255,255,255,.055);box-shadow:0 25px 60px rgba(0,0,0,.12);backdrop-filter:blur(12px)}
+.founder-badge{width:76px;height:76px;flex-basis:76px;border-radius:22px;background:linear-gradient(145deg,#e8c36c,#bd8730);color:#173a27;font-family:Georgia,serif;font-size:23px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.founder-label{font-size:11px;letter-spacing:.2em;color:#e3c16e;opacity:1;font-weight:800}
+.founder-content h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;margin:5px 0 12px}
+.founder-content p{max-width:760px;color:#d4e2d7;line-height:1.8}
+.founder-contact{gap:10px 18px;margin:16px 0}
+.founder-contact a{color:#f5f5e9!important;opacity:.92}
+.founder-about-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border-radius:14px!important;background:linear-gradient(135deg,#e6c16b,#c9973e)!important;color:#173a27!important;font-weight:800;border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+.founder-about-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,0,0,.2)}
+.footer-copy{position:relative;max-width:1120px;color:#a9c0b0;border-color:rgba(255,255,255,.14)}
+@media(max-width:650px){
+ .hero{padding-top:32px;padding-bottom:30px}
+ .hero h1{font-size:clamp(37px,10vw,49px)}
+ .hero p{font-size:16px}
+ .products{gap:12px}
+ .product-body{padding:13px}
+ .product-body h3{font-size:16px}
+ .founder-footer{padding:38px 14px 20px}
+ .founder-card{padding:22px 18px;gap:15px;flex-direction:column}
+ .founder-badge{width:60px;height:60px;flex-basis:60px;border-radius:18px}
+}
+
+
+
+/* V15: stable cart sheet; prevent background page movement on touch screens */
+html.cart-open,body.cart-open{overflow:hidden!important;overscroll-behavior:none!important}
+.cart-drawer{position:fixed!important;inset:0!important;overflow:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y}
+.cart-drawer .shade{position:absolute;inset:0;touch-action:none}
+.cart-drawer .drawer{display:flex;flex-direction:column;min-height:0;overscroll-behavior:contain;touch-action:pan-y}
+.cart-drawer .drawer-head,.cart-drawer .cart-progress,.cart-drawer .cart-footer{flex:0 0 auto}
+.cart-drawer .cart-items{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.cart-drawer .cart-footer{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:650px){
+  .cart-drawer .drawer{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height: min(82dvh,760px)!important;max-height:82dvh!important;min-height:430px!important;box-sizing:border-box!important;border-radius:26px 26px 0 0!important;padding:18px 16px max(12px,env(safe-area-inset-bottom))!important;overflow:hidden!important;transform:translateZ(0);will-change:auto}
+  .cart-drawer .drawer-head{padding-bottom:12px}
+  .cart-drawer .cart-progress{margin:12px 0 0;padding:11px 12px}
+  .cart-drawer .cart-items{max-height:none!important;margin:12px 0;min-height:70px;padding-bottom:8px}
+  .cart-drawer .cart-footer{padding-top:12px;background:#fffdf8!important}
+  .cart-drawer .cart-footer-actions{display:flex!important;margin-bottom:8px}
+  .cart-drawer .continue-cart{padding:10px 12px}
+  .cart-drawer .total{font-size:17px;margin-bottom:7px}
+  .cart-drawer .cart-footer-note{font-size:10px;margin:5px 0 8px}
+  .cart-drawer .checkout{min-height:50px;padding:13px}
+}
+@media(max-height:600px) and (max-width:650px){.cart-drawer .drawer{height:90dvh!important;max-height:90dvh!important;min-height:0!important}.cart-drawer .cart-progress{padding:8px 10px}.cart-drawer .cart-footer-actions{display:none!important}}
+
+</style>
+<style id="v13-responsive-premium">
+:root {
+  --bg:#f7f8f3; --card:#ffffff; --ink:#17271d; --muted:#667469;
+  --primary:#20583a; --primary-dark:#153f2a; --secondary:#edf4e9;
+  --accent:#d6a142; --line:#e0e7de; --shadow:0 16px 44px rgba(24,54,34,.075);
+  --radius:22px; --max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;min-width:320px;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
+button,input,select,textarea{font:inherit;max-width:100%}
+button{cursor:pointer}
+img,svg{max-width:100%}
+.shell{width:min(calc(100% - 48px),var(--max));max-width:var(--max);margin-inline:auto;min-width:0}
+.topbar{min-height:32px;padding:7px 16px;background:#183f2b;color:#f4f5ed;font-size:11px;text-align:center;letter-spacing:.035em}
+header{position:sticky;top:0;z-index:40;width:100%;background:rgba(255,255,252,.95);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(18,50,29,.045);backdrop-filter:blur(18px)}
+header .shell{width:min(calc(100% - 48px),var(--max))}
+header nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:82px;height:auto}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:var(--ink);text-align:left;white-space:nowrap}
+.logo{width:48px;height:48px;border-radius:15px;box-shadow:none}
+.brand-text{font-size:19px;line-height:1.08;font-weight:850;letter-spacing:-.035em}
+.brand-text small{margin-top:5px;font-size:9px;letter-spacing:.15em;color:#718074}
+.desktop-links{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;margin-left:auto}
+.desktop-nav-link{border:0;background:transparent;color:#536256;font-size:14px;font-weight:750;padding:12px 13px;border-radius:12px;white-space:nowrap}
+.desktop-nav-link:hover{background:#f0f5ed;color:var(--primary-dark)}
+.desktop-account-link{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;white-space:nowrap}
+.desktop-avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#edf4e8;color:var(--primary-dark);font-size:13px}
+.navlinks{display:none}
+.header-cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;padding:11px 14px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);box-shadow:none;font-weight:800;white-space:nowrap}
+.header-cart-btn:hover{border-color:#b8cbb5;background:#f8fbf5;transform:translateY(-1px)}
+.header-cart-icon{font-size:18px}.header-cart-label{font-size:13px}.header-cart-badge{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;font-weight:900}
+.menu{display:none;border:1px solid var(--line);background:#fff;color:var(--ink);width:44px;height:44px;border-radius:13px;font-size:22px;line-height:1}
+main{width:100%;min-width:0;min-height:0}
+.view{display:none;min-width:0}.view.active{display:block}.checkout-view{display:none;min-width:0}.checkout-view.active{display:block}
+.hero{padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:clamp(28px,4vw,64px)}
+.hero-grid>div{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #dce8d6;border-radius:999px;background:#edf4e8;color:#285b3b;font-size:10px;font-weight:850;letter-spacing:.115em;text-transform:uppercase}
+h1,h2,.section-head h2,.form-step h3{font-family:Georgia,"Times New Roman",serif;color:#17291e;letter-spacing:-.045em}
+.hero h1{max-width:670px;margin:21px 0 19px;font-size:clamp(42px,5.1vw,68px);line-height:1.01;font-weight:700}
+.hero p{max-width:600px;margin:0 0 22px;color:#657467;font-size:16px;line-height:1.8}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 27px}
+.pill{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#59695d;font-size:11px;white-space:nowrap}
+.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:590px}
+.choice-btn{position:relative;min-width:0;min-height:124px;padding:20px;border:1px solid transparent!important;border-radius:18px!important;text-align:left;overflow:hidden;box-shadow:0 10px 28px rgba(21,55,33,.09)}
+.choice-btn.sell{background:linear-gradient(140deg,#245f3c,#17442c)}.choice-btn.buy{background:linear-gradient(140deg,#d4a247,#b47d25)}
+.choice-btn:hover{transform:translateY(-2px);box-shadow:0 15px 34px rgba(21,55,33,.14)}
+.choice-btn .label{display:block;font-size:10px;letter-spacing:.12em;font-weight:850;opacity:.82;text-transform:uppercase}
+.choice-btn h3{margin:8px 0 5px;font-size:28px;letter-spacing:-.035em;line-height:1}
+.choice-btn>span:not(.label):not(.choice-icon){font-size:12px;line-height:1.5;display:block;max-width:85%}
+.choice-icon{position:absolute;right:12px;bottom:5px;font-size:53px;opacity:.15}
+.hero-visual{position:relative;min-width:0;min-height:435px;border:1px solid #dbe6d5;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,#edf5e7,#d9eacb 58%,#c7ddb7);box-shadow:0 18px 42px rgba(29,72,42,.1)}
+.hero-visual .mini-card{position:absolute;z-index:3;max-width:calc(100% - 28px);padding:12px 14px;border:1px solid rgba(221,232,215,.95);border-radius:14px;background:rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(25,56,32,.08)}
+.mini-card strong{font-size:12px}.mini-card small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.mc1{top:18px;left:18px}.mc2{right:15px;bottom:20px}.mc3{left:18px;bottom:20px}
+.trust{padding:0 0 40px}.trust-grid{display:none}
+.photo-strip{padding:6px 0 48px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:10px 0 5px}
+.section-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.photo-grid{display:grid;grid-template-columns:1.12fr .94fr .94fr;gap:14px}
+.photo-card,.photo-card.large{position:relative;min-width:0;height:250px;min-height:0;border:1px solid var(--line);border-radius:19px;overflow:hidden;background:#e4ecd9;box-shadow:0 8px 22px rgba(24,54,34,.06)}
+.photo-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}.photo-card:hover img{transform:scale(1.025)}
+.photo-overlay{position:absolute;inset:auto 0 0;padding:44px 17px 15px;background:linear-gradient(transparent,rgba(8,29,17,.78));color:#fff}
+.photo-overlay b{display:block;font-size:16px;margin-bottom:4px}.photo-overlay span{font-size:11px;line-height:1.4}
+.order-section{padding:0 0 48px}
+.order-panel{padding:24px;border:1px solid var(--line);border-radius:23px;background:#f0f5ea}
+.order-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.order-step{padding:17px;border:1px solid #e1e9dd;border-radius:15px;background:#fff;min-width:0}
+.order-step .num{width:30px;height:30px;border-radius:9px;background:var(--primary);font-size:13px;margin-bottom:11px}
+.order-step h3{font-size:15px;margin:0 0 6px}.order-step p{color:var(--muted);font-size:12px;line-height:1.55;margin:0}
+/* Shop */
+.page{padding:38px 0 64px;min-width:0}
+.section-head .back{margin-bottom:6px}
+.back,.secondary-btn,.tool-btn,.continue-cart{border:1px solid var(--line);border-radius:11px;background:#fff;color:#44574a;padding:10px 13px;font-size:13px;font-weight:750}
+.market-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 17px}
+.search{flex:1 1 260px;min-width:0}.search input{display:block;width:100%;height:47px;padding:0 15px 0 42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink)}
+.filters{display:flex;align-items:center;gap:7px;max-width:100%;min-width:0;flex-wrap:wrap}
+.chip-btn{border:1px solid var(--line);border-radius:999px;background:#fff;color:#5a6a5e;padding:9px 12px;font-size:12px;font-weight:750;white-space:nowrap}
+.chip-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.products{width:100%;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:17px}
+.product{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:#fff;box-shadow:0 7px 23px rgba(23,51,31,.045);transition:transform .2s,box-shadow .2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(23,51,31,.09)}
+.product-img{height:184px;flex:0 0 auto;overflow:hidden;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#f3f6ef,#e8efe1);border-bottom:1px solid #edf1e8}
+.product-img::after{content:"";position:absolute;right:-28px;bottom:-45px;width:130px;height:130px;border-radius:50%;background:rgba(32,88,58,.055)}
+.packshot{transform:scale(.91);transform-origin:center center}
+.product-body{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:16px;min-width:0}
+.product-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.brand-mini{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border-radius:999px;background:#eff5ea;border:1px solid #e0ead9;color:#315f3e;font-size:9px;font-weight:850;letter-spacing:.035em}
+.unit-note{color:#758277;font-size:10px}
+.product-body h3{font-size:16px;line-height:1.35;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
+.product-body p{min-height:52px;margin:7px 0 14px;color:var(--muted);font-size:12px;line-height:1.55}
+.price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;min-width:0}
+.price-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;min-width:0}.price-main b{font-size:21px;letter-spacing:-.035em}.price-main span{color:var(--muted);font-size:10px}
+.add{max-width:none;min-width:98px;white-space:nowrap;padding:10px 12px;border:1px solid var(--primary);border-radius:11px;background:var(--primary);color:#fff;font-size:11px;font-weight:850;line-height:1.2;min-height:40px}
+.add.go-cart{background:#edf5e9;color:var(--primary-dark);border-color:#d9e7d3}
+.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)}
+/* Sell / account / checkout */
+.panel{background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 8px 25px rgba(24,54,34,.045)}
+.sell-layout{grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:20px}
+.stepper{top:100px;border-radius:18px}.form-card{padding:26px;border-radius:18px}.form-step h3{font-size:27px}.choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.history-page-card,.account-page-card{max-width:920px;margin:0 auto;padding:26px;border:1px solid var(--line);border-radius:21px;background:#fff}
+.account-page-card{background:#fff}
+.account-grid{gap:16px}.account-box{border:1px solid var(--line);border-radius:16px;background:#fafcf8;padding:20px}.account-box h4{font-size:18px}.account-box p{font-size:13px;line-height:1.5}.account-box input{min-height:45px}
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr);gap:18px;align-items:start}
+.checkout-card{padding:25px;border-radius:20px}.checkout-card h3{font-size:22px}.checkout-card>p{font-size:13px;line-height:1.6}.pay-option{border:1px solid var(--line);border-radius:13px;background:#fbfcf9}.pay-option.selected{border:2px solid var(--primary);background:#f0f6ec}
+/* Cart drawer */
+.drawer{width:min(480px,100vw);padding:23px;background:#fff;border-left:1px solid var(--line);box-shadow:-18px 0 50px rgba(15,35,20,.16)}
+.drawer-head{padding-bottom:17px;align-items:center}.drawer-head h3{font-size:25px;margin:10px 0 3px}.drawer-head p{font-size:12px}
+.cart-progress{margin:14px 0 4px;padding:12px 14px;background:#f4f7ef;border-color:#e4ebde;border-radius:13px}
+.cart-items{gap:9px}.cart-item{border-radius:15px!important;box-shadow:none!important;padding:12px!important;grid-template-columns:58px minmax(0,1fr) !important;gap:12px}
+.cart-thumb{width:58px;height:58px;border-radius:13px}.cart-main b{font-size:13px}.cart-main small{font-size:11px}.cart-qty button{width:31px;height:31px}
+.cart-footer{padding-top:15px!important}.cart-footer-actions{display:flex}.continue-cart{font-size:12px}.cart-footer-note{font-size:11px}.checkout{padding:14px;border-radius:12px;font-size:13px;letter-spacing:.005em}
+/* Footer */
+.founder-footer{margin-top:18px;padding:45px 24px 19px;background:#123a28;color:#fff}
+.founder-card{max-width:1120px;width:100%;padding:26px 0;display:flex;align-items:flex-start;gap:24px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.founder-badge{width:62px;height:62px;flex:0 0 62px;border-radius:17px;background:linear-gradient(145deg,#e5c36e,#c99539);font-size:20px;color:#193c28}
+.founder-label{margin:0 0 7px;color:#e5c36e;font-size:10px;letter-spacing:.18em}.founder-content h2{margin:0 0 10px;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}
+.founder-content p{max-width:680px;color:#d1e0d4;line-height:1.7;font-size:14px}.founder-contact{display:flex;flex-direction:row;gap:10px 18px;flex-wrap:wrap;margin:14px 0}.founder-contact a{font-size:13px;color:#f7f8f3}.founder-about-btn{padding:11px 14px;background:#e4bf66!important;color:#173d24!important;border:0;border-radius:11px!important;box-shadow:none;font-size:12px}
+.footer-copy{max-width:1120px;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:#b4c7b8}
+/* tablet and mobile */
+@media(max-width:1100px){
+  .shell,header .shell{width:min(calc(100% - 36px),var(--max))}
+  header nav{min-height:74px;gap:12px}
+  .desktop-links{display:none}
+  .menu{display:grid;place-items:center;flex:0 0 44px}
+  .navlinks{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 120px);overflow:auto;padding:10px;border:1px solid var(--line);border-radius:19px;background:#fff;box-shadow:0 20px 55px rgba(18,46,27,.18)}
+  .navlinks.open{display:flex!important;flex-direction:column;align-items:stretch;gap:4px}
+  .mobile-menu-item{display:flex!important;width:100%;align-items:center;gap:10px;text-align:left;padding:12px 13px;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:13px;font-size:14px;font-weight:800}
+  .mobile-menu-item:hover{background:#f2f6ee;border-color:var(--line)}
+  .navlinks .account-menu{background:var(--primary)!important;color:#fff!important;margin-bottom:4px}
+  .navlinks .menu-link .menu-copy{min-width:0}.navlinks .menu-link .menu-copy small{font-size:10px}
+  .header-cart-btn{width:46px;height:46px;padding:0;gap:0;border-radius:13px;margin-left:auto}
+  .header-cart-label{display:none}
+  .header-cart-badge{position:absolute;top:-6px;right:-5px}
+  .hero{padding-top:46px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px}.hero h1{font-size:clamp(39px,5.2vw,56px)}.hero-visual{min-height:365px}
+  .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media(max-width:820px){
+  .shell,header .shell{width:min(calc(100% - 30px),var(--max))}
+  .hero{padding:35px 0 35px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}.hero h1{font-size:clamp(39px,7.5vw,56px);max-width:650px}.hero p{font-size:15px;line-height:1.75}.hero-visual{min-height:330px;max-width:100%}
+  .pill-row{margin:16px 0 22px}.photo-strip{padding-bottom:35px}.photo-grid{grid-template-columns:repeat(3,minmax(220px,1fr));overflow-x:auto;padding:0 0 8px;scroll-snap-type:x mandatory}.photo-card,.photo-card.large{height:230px;min-height:0;scroll-snap-align:start}
+  .order-panel{padding:20px}.order-steps{gap:10px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .sell-layout{grid-template-columns:minmax(0,1fr)}.stepper{position:relative;top:auto}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .checkout-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .shell,header .shell{width:calc(100% - 24px)}
+  .topbar{font-size:10px;line-height:1.35;padding:7px 10px}
+  header nav{min-height:68px;gap:9px}.brand{gap:8px}.logo{width:42px;height:42px;border-radius:13px}.logo svg{width:25px;height:25px}.brand-text{font-size:16px}.brand-text small{font-size:8px;letter-spacing:.12em}
+  .header-cart-btn{width:42px;height:42px}.menu{width:42px;height:42px;flex-basis:42px;border-radius:12px;font-size:20px}
+  .hero{padding:28px 0 28px}.hero h1{font-size:clamp(35px,10vw,45px);line-height:1.04;margin:17px 0 14px}.hero p{font-size:14px;margin-bottom:18px}.pill-row{gap:6px;margin:14px 0 18px}.pill{font-size:10px;padding:6px 8px}
+  .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice-btn{min-height:114px;padding:15px;border-radius:15px!important}.choice-btn h3{font-size:24px}.choice-btn .label{font-size:9px;letter-spacing:.08em}.choice-btn>span:not(.label):not(.choice-icon){font-size:11px}.choice-icon{font-size:38px;right:8px;bottom:2px}
+  .hero-visual{min-height:275px;border-radius:21px}.hero-visual .mini-card{padding:9px 10px;border-radius:11px}.mini-card strong{font-size:10px}.mini-card small{font-size:9px}.mc1{top:10px;left:10px}.mc2{right:10px;bottom:10px}.mc3{left:10px;bottom:10px}
+  .photo-strip{padding-bottom:29px}.section-head{margin-bottom:14px}.section-head h2{font-size:28px}.section-head p{font-size:12px}.photo-grid{grid-template-columns:repeat(3,minmax(74vw,1fr));gap:10px}.photo-card,.photo-card.large{height:210px;border-radius:16px}.photo-overlay{padding:32px 13px 13px}.photo-overlay b{font-size:14px}.photo-overlay span{font-size:10px}
+  .order-section{padding-bottom:30px}.order-panel{padding:17px;border-radius:19px}.order-steps{grid-template-columns:minmax(0,1fr);gap:9px}.order-step{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:11px;align-items:start;padding:13px;border-radius:13px}.order-step .num{grid-row:span 2;margin:0}.order-step h3{font-size:14px}.order-step p{grid-column:2;font-size:11px}
+  .page{padding:25px 0 43px}.section-head{gap:12px}.section-head h2{margin-top:14px}.market-toolbar{gap:9px}.search{flex-basis:100%}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;width:100%}.chip-btn{font-size:11px;padding:8px 11px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{border-radius:15px}.product-img{height:136px}.packshot{transform:scale(.76)}.product-body{padding:11px}.product-meta{gap:5px;align-items:flex-start;flex-direction:column;margin-bottom:8px}.brand-mini{font-size:8px;padding:4px 6px}.unit-note{font-size:9px}.product-body h3{font-size:13px;line-height:1.3}.product-body p{font-size:10px;min-height:45px;margin:6px 0 10px;line-height:1.45}.price-row{align-items:flex-start;flex-direction:column;gap:8px}.price-main b{font-size:18px}.price-main span{font-size:9px}.add{width:100%;min-width:0;min-height:36px;font-size:10px;padding:9px 8px;border-radius:9px}
+  .steps{grid-template-columns:minmax(0,1fr)}.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-card{padding:17px}.field-grid,.summary,.account-grid{grid-template-columns:minmax(0,1fr)}.field.full{grid-column:auto}.qty-row{grid-template-columns:minmax(0,1fr) 115px}.history-page-card,.account-page-card,.checkout-card{padding:17px}.payment-options{grid-template-columns:minmax(0,1fr)}.actions{gap:8px;flex-wrap:wrap}.actions button{flex:1 1 auto}
+  .drawer{left:0;right:0;top:auto;bottom:0;width:100%;height:auto;max-height:88dvh;border-left:0;border-top:1px solid var(--line);border-radius:23px 23px 0 0!important;padding:17px 14px max(14px,env(safe-area-inset-bottom));box-shadow:0 -15px 45px rgba(23,39,26,.2)}.drawer-head h3{font-size:22px}.cart-items{max-height:37dvh}.cart-footer-actions{display:flex}.cart-item{padding:10px!important}.cart-footer-note{font-size:10px}
+  .founder-footer{margin-top:0;padding:31px 14px 16px}.founder-card{padding:8px 0;gap:14px;flex-direction:row}.founder-badge{width:49px;height:49px;flex-basis:49px;border-radius:14px;font-size:16px}.founder-content h2{font-size:23px}.founder-content p{font-size:12px;line-height:1.65}.founder-contact{flex-direction:column;gap:8px}.founder-contact a{font-size:11px}.founder-about-btn{font-size:11px;padding:10px 11px}.footer-copy{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* V14: calm, readable premium design system */
+:root{--bg:#f8f8f3;--card:#fff;--ink:#1c2c22;--muted:#66746a;--primary:#24583a;--primary-dark:#173f2a;--secondary:#edf3e9;--accent:#c69a48;--line:#e2e7df;--shadow:0 12px 34px rgba(24,48,31,.07);--radius:20px;--max:1200px}
+body{background:#f8f8f3;color:var(--ink);font-size:15px;line-height:1.55;overflow-x:hidden}
+button,input,select{font-family:inherit}button{transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.shell,header .shell{width:min(calc(100% - 48px),1200px);max-width:1200px}
+.topbar{background:#173f2a;font-size:12px;letter-spacing:.025em;padding:8px 16px}
+header{background:rgba(250,250,246,.96);border-bottom:1px solid #e4e8e0;backdrop-filter:blur(14px)}
+header nav{height:78px;min-height:78px;gap:20px}
+.brand{gap:12px}.logo{width:45px;height:45px;border-radius:14px;box-shadow:none}.brand-text{font-size:19px;letter-spacing:-.035em}.brand-text small{font-size:9px;letter-spacing:.16em}
+.desktop-links{display:flex;align-items:center;gap:5px;margin-left:auto}.desktop-nav-link{border:0;background:transparent;padding:11px 13px;border-radius:11px;color:#435348;font-size:13px;font-weight:750}.desktop-nav-link:hover{background:#edf3e9;color:#173f2a}.desktop-account-link{display:inline-flex;align-items:center;gap:8px;border:1px solid #dfe6dc;background:#fff;padding:10px 13px;border-radius:12px;color:#244a32;font-weight:750;font-size:13px}.desktop-avatar{width:27px;height:27px;border-radius:50%;background:#edf3e9;display:grid;place-items:center}
+.header-cart-btn{padding:11px 14px;border-radius:12px;border-color:#dfe6dc;box-shadow:none}.header-cart-icon{font-size:17px}.header-cart-label{font-size:13px}.menu{border-color:#dfe6dc;border-radius:12px}
+.hero{padding:62px 0 56px}.hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,5vw,64px)}.eyebrow{padding:7px 11px;background:#edf3e9;border-color:#dfe8d9;font-size:10px;letter-spacing:.11em;color:#2c6441}
+h1,.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,5.1vw,68px);font-weight:600;line-height:1.02;letter-spacing:-.045em;max-width:640px;margin:21px 0 20px}.hero p{font-size:16px;line-height:1.8;max-width:590px;color:#5f6f63;margin-bottom:22px}.pill-row{gap:8px;margin:20px 0 26px}.pill{padding:7px 10px;font-size:11px;color:#526256;border-color:#e2e8df;box-shadow:none}.hero-actions{gap:12px;max-width:570px}.choice-btn{min-height:124px;padding:20px;border-radius:17px;box-shadow:none}.choice-btn.sell{background:#20563a}.choice-btn.buy{background:#a77827}.choice-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(28,54,34,.12)}.choice-btn .label{font-size:10px;letter-spacing:.1em}.choice-btn h3{font-size:27px}.choice-btn>span:not(.label):not(.choice-icon){font-size:12px;max-width:210px;display:block;line-height:1.45}.choice-icon{font-size:52px;opacity:.13}
+.hero-visual{min-height:410px;border-radius:25px;border-color:#dce6d5;box-shadow:none}.hero-visual .mini-card{padding:12px 14px;border-radius:13px;box-shadow:0 8px 24px rgba(26,47,29,.08)}.mini-card strong{font-size:12px}.mini-card small{font-size:11px}.mc1{top:18px;left:18px}.mc2{right:16px;bottom:22px}.mc3{left:18px;bottom:20px}
+/* Keep secondary storytelling in one optional details panel */
+#homeView>.photo-strip,#homeView>.order-section{margin-top:0;margin-bottom:0}
+#homeView>.home-details{width:min(calc(100% - 48px),1200px);margin:0 auto 52px;border:1px solid #e0e6db;border-radius:17px;background:#fff;box-shadow:0 6px 20px rgba(24,48,31,.035);overflow:hidden}
+#homeView>.home-details>summary{display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;cursor:pointer;padding:19px 22px;font-size:15px;font-weight:800;color:#244b32}
+#homeView>.home-details>summary::-webkit-details-marker{display:none}#homeView>.home-details>summary:after{content:'＋';display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#edf3e9;color:#24583a;font-size:20px;flex:0 0 30px}#homeView>.home-details[open]>summary:after{content:'−'}
+#homeView>.home-details .photo-strip{padding:0 22px 24px;width:100%;max-width:none}.photo-grid{gap:14px}.photo-card,.photo-card.large{height:235px;border-radius:15px}.photo-card img{object-fit:cover}.photo-overlay{padding:45px 16px 16px}.photo-overlay b{font-size:15px}.photo-overlay span{font-size:12px;line-height:1.45}
+#homeView>.home-details .order-section{padding:0 22px 24px;width:100%;max-width:none}.order-panel{padding:22px;border-radius:15px;background:#f7f8f2;border-color:#e5e9df;box-shadow:none}.order-panel .section-head h2{font-size:26px}.order-steps{gap:12px}.order-step{padding:16px;border-radius:13px;background:#fff;border-color:#e2e8df;box-shadow:none}.order-step .num{background:#24583a}.order-step h3{font-size:14px}.order-step p{font-size:12px;line-height:1.6}
+/* Product grid and transaction pages */
+.page{padding:38px 0 64px}.section-head{margin-bottom:22px}.section-head h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.035em}.section-head p{font-size:14px;line-height:1.65}.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{border:1px solid #e2e7df;border-radius:17px;box-shadow:0 4px 16px rgba(26,48,31,.035);overflow:hidden;min-width:0}.product:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(26,48,31,.08)}.product-img{height:190px}.product-body{padding:16px}.product-body h3{font-size:16px;line-height:1.35}.product-body p{font-size:12px;line-height:1.55;color:#68756a}.price-main b{font-size:22px}.add{border-radius:10px;font-size:12px;padding:10px 12px}.market-toolbar{gap:12px}.search{border-radius:13px}.chip-btn{border-radius:999px}.panel,.form-card,.history-page-card,.account-page-card,.checkout-card{border-radius:18px;box-shadow:0 8px 26px rgba(24,48,31,.045);border-color:#e2e7df}.form-card{padding:28px}.field input,.field select,.field textarea,.account-box input{border-color:#dfe6dc;border-radius:11px;min-height:46px}.primary,.secondary-btn,.checkout{border-radius:11px;min-height:44px;font-weight:800}.checkout{background:#24583a}.checkout:hover,.primary:hover{background:#173f2a}
+/* Professional cart and checkout surfaces */
+.drawer{border-color:#e1e7de;box-shadow:-12px 0 42px rgba(22,43,28,.13)}.drawer-head{border-bottom:1px solid #edf0ea}.cart-progress{background:#f3f6ef;border-radius:12px}.cart-item{border:1px solid #e3e8df!important;border-radius:13px!important}.cart-footer{border-top:1px solid #e6ebe3}.checkout-layout{gap:20px}.checkout-card{padding:24px}
+/* Compact premium founder footer */
+.founder-footer{margin-top:20px;background:#153d2a;padding:38px 24px 18px}.founder-card{max-width:1200px;gap:22px}.founder-badge{border-radius:15px;background:#d4ad5b}.founder-content h2{font-size:clamp(25px,3vw,32px)}.founder-content p{font-size:13px;max-width:700px}.founder-about-btn{background:#e4c77e!important;color:#173d24!important;border-radius:10px!important}
+/* Avoid desktop navigation wrapping and all horizontal overflow */
+@media(min-width:1101px){.navlinks{display:none!important}.menu{display:none!important}.desktop-links{display:flex!important}.hero-visual{min-height:400px}.photo-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(max-width:1100px){.shell,header .shell{width:min(calc(100% - 36px),1200px)}header nav{height:72px;min-height:72px}.desktop-links{display:none!important}.menu{display:grid;place-items:center;flex:0 0 44px}.navlinks{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 120px);overflow:auto;padding:10px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 20px 55px rgba(18,46,27,.16)}.navlinks.open{display:flex!important;flex-direction:column;align-items:stretch;gap:4px}.mobile-menu-item{display:flex!important;width:100%;align-items:center;gap:10px;text-align:left;padding:12px 13px;border-radius:12px;font-size:14px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px}.hero h1{font-size:clamp(40px,5vw,58px)}.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.shell,header .shell{width:min(calc(100% - 30px),720px)}.hero{padding:36px 0 34px}.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:320px}.hero h1{font-size:clamp(40px,8vw,56px)}.hero p{font-size:15px}.photo-grid{grid-template-columns:repeat(3,minmax(190px,1fr));overflow-x:auto}.products{grid-template-columns:repeat(2,minmax(0,1fr))}#homeView>.home-details{width:calc(100% - 30px)}.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shell,header .shell{width:calc(100% - 24px)}.topbar{font-size:10px}.brand-text{font-size:16px}.hero{padding:30px 0 28px}.hero h1{font-size:clamp(35px,9.6vw,44px);line-height:1.06}.hero p{font-size:14px;line-height:1.75}.pill{font-size:10px}.hero-actions{gap:9px}.choice-btn{min-height:116px;padding:14px;border-radius:14px}.choice-btn h3{font-size:24px}.choice-btn>span:not(.label):not(.choice-icon){font-size:10px}.hero-visual{min-height:270px;border-radius:19px}.hero-visual .mini-card{padding:9px 10px}.mini-card strong{font-size:10px}.mini-card small{font-size:9px}.mc1{top:10px;left:10px}.mc2{right:10px;bottom:10px}.mc3{left:10px;bottom:10px}#homeView>.home-details{width:calc(100% - 24px);margin-bottom:32px}#homeView>.home-details>summary{padding:15px 16px;font-size:13px}#homeView>.home-details .photo-strip{padding:0 14px 17px}.photo-grid{grid-template-columns:repeat(3,minmax(72vw,1fr));gap:10px}.photo-card,.photo-card.large{height:190px}.photo-overlay b{font-size:13px}.photo-overlay span{font-size:10px}#homeView>.home-details .order-section{padding:0 14px 16px}.order-panel{padding:15px}.order-panel .section-head h2{font-size:23px}.order-step{padding:13px}.page{padding:27px 0 44px}.section-head h2{font-size:28px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-img{height:130px}.product-body{padding:11px}.product-body h3{font-size:13px}.product-body p{font-size:10px}.price-main b{font-size:18px}.add{font-size:10px;padding:9px}.founder-footer{padding:29px 14px 16px}.founder-card{align-items:flex-start;gap:13px}.founder-content h2{font-size:22px}.founder-content p{font-size:12px}.founder-contact{flex-direction:column;gap:8px}.founder-about-btn{font-size:11px}}
+
+
+
+/* V15: stable cart sheet; prevent background page movement on touch screens */
+html.cart-open,body.cart-open{overflow:hidden!important;overscroll-behavior:none!important}
+.cart-drawer{position:fixed!important;inset:0!important;overflow:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y}
+.cart-drawer .shade{position:absolute;inset:0;touch-action:none}
+.cart-drawer .drawer{display:flex;flex-direction:column;min-height:0;overscroll-behavior:contain;touch-action:pan-y}
+.cart-drawer .drawer-head,.cart-drawer .cart-progress,.cart-drawer .cart-footer{flex:0 0 auto}
+.cart-drawer .cart-items{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.cart-drawer .cart-footer{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:650px){
+  .cart-drawer .drawer{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height: min(82dvh,760px)!important;max-height:82dvh!important;min-height:430px!important;box-sizing:border-box!important;border-radius:26px 26px 0 0!important;padding:18px 16px max(12px,env(safe-area-inset-bottom))!important;overflow:hidden!important;transform:translateZ(0);will-change:auto}
+  .cart-drawer .drawer-head{padding-bottom:12px}
+  .cart-drawer .cart-progress{margin:12px 0 0;padding:11px 12px}
+  .cart-drawer .cart-items{max-height:none!important;margin:12px 0;min-height:70px;padding-bottom:8px}
+  .cart-drawer .cart-footer{padding-top:12px;background:#fffdf8!important}
+  .cart-drawer .cart-footer-actions{display:flex!important;margin-bottom:8px}
+  .cart-drawer .continue-cart{padding:10px 12px}
+  .cart-drawer .total{font-size:17px;margin-bottom:7px}
+  .cart-drawer .cart-footer-note{font-size:10px;margin:5px 0 8px}
+  .cart-drawer .checkout{min-height:50px;padding:13px}
+}
+@media(max-height:600px) and (max-width:650px){.cart-drawer .drawer{height:90dvh!important;max-height:90dvh!important;min-height:0!important}.cart-drawer .cart-progress{padding:8px 10px}.cart-drawer .cart-footer-actions{display:none!important}}
+
+</style>
+
+
+<script>
+(function(){
+  function groupSecondaryHomeContent(){
+    const home=document.getElementById('homeView');
+    if(!home || home.querySelector('.home-details')) return;
+    const photos=home.querySelector(':scope > .photo-strip');
+    const steps=home.querySelector(':scope > .order-section');
+    if(!photos || !steps) return;
+    const details=document.createElement('details');
+    details.className='home-details';
+    const summary=document.createElement('summary');
+    summary.textContent='More about Fasal Mandi · Our process and farms';
+    details.appendChild(summary);
+    home.insertBefore(details,photos);
+    details.appendChild(photos);
+    details.appendChild(steps);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',groupSecondaryHomeContent,{once:true});
+  else groupSecondaryHomeContent();
+})();
+</script>
+
+
+<style id="fasal-v17-premium-catalogue">
+/* V17: photo-led retail cards with restrained brand styling */
+html{scroll-behavior:smooth}
+#buyView .section-head{align-items:center;margin-bottom:26px}
+#buyView .section-head h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.045em}
+#buyView .market-toolbar{display:grid;grid-template-columns:minmax(250px,1fr);gap:14px;margin:0 0 22px}
+#buyView .search{min-width:0;width:100%}
+#buyView .search input{height:52px;padding-left:46px;border-radius:14px;border-color:#dfe6dc;box-shadow:0 2px 8px rgba(20,44,28,.025)}
+#buyView .filters{display:flex;gap:8px;max-width:100%;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:3px 1px 7px;scrollbar-width:thin}
+#buyView .chip-btn{white-space:nowrap;flex:0 0 auto;padding:10px 15px;border-radius:11px;font-size:13px;font-weight:750;background:#fff;border-color:#e1e7de}
+#buyView .chip-btn.active{background:#214f34;border-color:#214f34;color:#fff}
+#buyView .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch;width:100%;min-width:0}
+#buyView .premium-product{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #e4e9e1;border-radius:17px;background:#fff;box-shadow:0 3px 12px rgba(24,44,29,.035);transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+#buyView .premium-product:hover{transform:translateY(-3px);border-color:#cedbca;box-shadow:0 12px 28px rgba(24,44,29,.09)}
+#buyView .product-media{position:relative;display:block;height:auto;aspect-ratio:1.17/1;flex:0 0 auto;overflow:hidden;background:#f5f5ef;border-bottom:1px solid #edf0e9;isolation:isolate}
+#buyView .product-media::after{display:none!important}
+#buyView .product-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .35s ease;background:transparent}
+#buyView .premium-product:hover .product-photo{transform:scale(1.035)}
+#buyView .product-media .tag{position:absolute;top:12px;left:12px;right:auto;z-index:2;padding:6px 9px;background:rgba(255,255,255,.94);border:1px solid rgba(228,233,225,.9);border-radius:7px;color:#384b3b;font-size:10px;font-weight:800;letter-spacing:.035em;text-transform:none;box-shadow:0 2px 5px rgba(15,35,20,.04)}
+#buyView .photo-fallback-icon{display:grid;position:absolute;inset:0;z-index:0;place-items:center;font-size:54px;color:#47674d;background:linear-gradient(145deg,#f3f6ef,#e5ecdf)}
+#buyView .product-photo{z-index:1}
+#buyView .product-media.image-fallback .product-photo{display:none}
+#buyView .product-media.image-fallback .photo-fallback-icon{display:grid}
+#buyView .product-body{padding:16px 16px 15px;display:flex;flex-direction:column;flex:1;min-width:0}
+#buyView .product-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:0 0 11px}
+#buyView .brand-mini{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:850;letter-spacing:.09em;padding:5px 7px;border:1px solid #e2eadc;background:#f4f7f0;border-radius:5px;color:#315c3c}
+#buyView .unit-note{font-size:10px;color:#748074;line-height:1.35}
+#buyView .product-body h3{font-size:15px;line-height:1.35;min-height:41px;margin:0;color:#243529;overflow-wrap:break-word;letter-spacing:-.015em}
+#buyView .product-body p{font-size:12px;line-height:1.55;min-height:56px;margin:7px 0 14px;color:#69776c}
+#buyView .price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid #eef1eb;min-width:0}
+#buyView .price-main{min-width:0}
+#buyView .price-main b{display:block;font-size:21px;line-height:1.15;letter-spacing:-.04em;white-space:nowrap;color:#1e3c2a}
+#buyView .price-main span{display:block;font-size:10px;color:#778177;margin-top:4px;white-space:nowrap}
+#buyView .add{flex:0 0 auto;max-width:none;min-width:108px;min-height:39px;padding:10px 12px;border-radius:9px;font-size:11px;white-space:nowrap;line-height:1.2;background:#24583a;box-shadow:none}
+#buyView .add span{font-size:13px;margin-left:3px}
+#buyView .add.go-cart{background:#f1f6ed;color:#24583a;border:1px solid #d8e5d2}
+#buyView .add:hover{transform:none;filter:brightness(.97)}
+#buyView .shop-note{background:#f8faf6;border-style:solid;border-color:#e5eae1;border-radius:12px;margin-bottom:22px;font-size:12px}
+@media(max-width:1100px){#buyView .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:760px){#buyView .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#buyView .product-media{aspect-ratio:1.05/1}#buyView .product-body{padding:12px}#buyView .product-body h3{font-size:13px;min-height:37px}#buyView .product-body p{font-size:11px;min-height:51px;margin:6px 0 12px}#buyView .product-meta{align-items:flex-start;flex-direction:column;gap:6px;margin-bottom:9px}#buyView .price-row{align-items:stretch;flex-direction:column;gap:10px;padding-top:11px}#buyView .price-main b{font-size:19px}#buyView .add{width:100%;min-width:0;min-height:40px;font-size:11px}#buyView .section-head{align-items:flex-start;gap:12px}#buyView .section-head h2{font-size:28px}#buyView .section-head>.primary{flex:0 0 auto;padding:11px 12px;font-size:12px}}
+@media(max-width:380px){#buyView .products{gap:9px}#buyView .product-body{padding:10px}#buyView .product-body h3{font-size:12px}#buyView .product-body p{font-size:10px;min-height:48px}#buyView .brand-mini{font-size:8px;padding:4px 5px}#buyView .unit-note{font-size:9px}#buyView .price-main b{font-size:18px}#buyView .add{font-size:10px;padding:9px 6px}}
+/* Make back/forward view changes stable and avoid page jump on route restoration. */
+.view.active,#checkoutView.active{scroll-margin-top:95px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+
+
+<style id="fasal-v19-fixes">
+/* V19: checkout starts directly below the header, with no empty main-height gap. */
+main[style*="display: none"]{display:none!important}
+#checkoutView{min-width:0;width:100%;}
+#checkoutView .page{padding-top:22px!important;}
+#checkoutView .section-head{margin-bottom:18px!important;}
+#checkoutView .section-head h2{margin-top:10px!important;}
+#checkoutView .checkout-layout{align-items:start;gap:18px;}
+#checkoutView .checkout-card{min-width:0;}
+#checkoutView .checkout-card>p{line-height:1.55;}
+.promo-card{margin:15px 0 4px;padding:14px;border:1px solid #e3e9df;border-radius:14px;background:#fafbf8}
+.promo-card-head{display:grid;gap:3px;margin-bottom:10px}.promo-card-head strong{font-size:14px;color:#223e2d}.promo-card-head small,.promo-hint{font-size:11px;line-height:1.5;color:#6b786d}
+.promo-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.promo-controls input{width:100%;min-width:0;border:1px solid #dbe4d7;border-radius:10px;padding:11px 12px;background:#fff;font:inherit;text-transform:uppercase;outline:none}
+.promo-controls input:focus{border-color:#81a77d;box-shadow:0 0 0 3px #edf5e8}
+.promo-controls .primary{min-width:86px;padding:10px 15px;min-height:42px}
+.promo-hint{margin:9px 0 0}.promo-hint b{color:#2d6842}.promo-message{min-height:0;margin:4px 0 0;font-size:11px;line-height:1.5}.promo-message:empty{display:none}.promo-message.success{color:#287042}.promo-message.error{color:#a33e32}.promo-charge strong{color:#267044!important}
+.language-menu-control{display:grid;gap:7px;margin:8px 4px 3px;padding:13px;border:1px solid #e2e8de;border-radius:13px;background:#f9fbf7}
+.language-menu-control label{font-size:12px;font-weight:850;color:#284b34}.language-menu-control select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #dce5d8;border-radius:10px;background:#fff;color:#243b2b;font:inherit;font-size:13px}
+.language-menu-control small{font-size:10px;color:#748075;line-height:1.4}
+#buyView .product-media{background:#f6f7f2}
+#buyView .product-photo{object-fit:cover}
+#buyView .product-media.image-fallback .photo-fallback-icon{display:grid}
+@media(max-width:760px){#checkoutView .page{padding-top:14px!important;padding-bottom:30px!important}#checkoutView .section-head{margin-bottom:13px!important}#checkoutView .checkout-card{padding:16px!important}#checkoutView .checkout-layout{gap:12px}#checkoutView .checkout-card>p{margin-bottom:13px}.promo-card{padding:12px}.promo-hint{font-size:10px}}
+</style>
+
 </body>
 </html>
+
+<style>
+
+/* V18 — focused crop procurement and retail / wholesale catalogue */
+#buyView .buy-catalogue-panel{padding:clamp(14px,2.4vw,26px)!important;background:#fff;border:1px solid #e4e9e1;border-radius:22px;box-shadow:0 12px 32px rgba(24,48,31,.045)}
+#buyView .buyer-mode-panel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px 24px;align-items:center;padding:20px 21px;border:1px solid #e0e8db;border-radius:17px;background:linear-gradient(120deg,#f8faf5,#fffdf8);margin-bottom:20px}
+#buyView .buyer-mode-heading .eyebrow{font-size:10px;letter-spacing:.11em}
+#buyView .buyer-mode-heading h3{font-size:clamp(19px,2vw,25px);line-height:1.18;letter-spacing:-.025em;margin:9px 0 7px;color:#203b2a}
+#buyView .buyer-mode-heading p{font-size:12px;line-height:1.6;margin:0;color:#667469;max-width:430px}
+#buyView .buyer-mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#buyView .buyer-mode-btn{position:relative;display:flex;gap:11px;align-items:center;min-width:0;text-align:left;padding:14px 12px;border:1px solid #dfe6dc;border-radius:13px;background:#fff;color:#26392b;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+#buyView .buyer-mode-btn:hover{border-color:#aec8a9;box-shadow:0 5px 16px rgba(30,70,40,.06)}
+#buyView .buyer-mode-btn.active{background:#edf5e8;border:1.5px solid #38724a;box-shadow:inset 0 0 0 1px rgba(56,114,74,.06)}
+#buyView .buyer-mode-icon{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#f1f4ed;color:#24583a;font-size:22px;font-weight:900}
+#buyView .buyer-mode-btn.active .buyer-mode-icon{background:#255e3b;color:#fff}
+#buyView .buyer-mode-text{display:grid;gap:4px;min-width:0}
+#buyView .buyer-mode-text strong{font-size:13px;line-height:1.2}
+#buyView .buyer-mode-text small{font-size:10px;line-height:1.4;color:#738075}
+#buyView .buyer-mode-check{display:none;margin-left:auto;color:#24583a;font-weight:900}
+#buyView .buyer-mode-btn.active .buyer-mode-check{display:block}
+#buyView .buyer-mode-save{flex:0 0 auto;margin-left:auto;padding:5px 6px;border-radius:6px;background:#f6edd8;color:#8d611b;font-size:9px;font-weight:900;letter-spacing:.03em}
+#buyView .buyer-mode-status{grid-column:1/-1;margin:-6px 0 0;color:#68756a;font-size:11px;line-height:1.5}
+#buyView .shop-note{margin-bottom:17px;background:#fbfcfa}
+#buyView .products{gap:17px}
+#buyView .product{border-radius:17px;box-shadow:0 4px 18px rgba(27,52,33,.045)}
+#buyView .product-media{aspect-ratio:1.18/1;height:auto;min-height:160px;max-height:224px;background:#f4f6f1}
+#buyView .product-photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s ease}
+#buyView .product:hover .product-photo{transform:scale(1.025)}
+#buyView .product-media::after{pointer-events:none}
+#buyView .product-media .tag{font-size:9px;letter-spacing:.055em;background:rgba(255,255,255,.95);border-color:#e5e9e1}
+#buyView .photo-fallback-icon{position:absolute;inset:0;display:none;place-items:center;font-size:48px;color:#315e3d;background:linear-gradient(145deg,#f6f8f2,#e8efe2)}
+#buyView .product-media.image-fallback .photo-fallback-icon{display:grid}
+#buyView .product-media.image-fallback .tag{z-index:2}
+#buyView .brand-mini{width:max-content;max-width:100%;font-size:9px;line-height:1.2;padding:5px 7px;white-space:normal}
+#buyView .bulk-badge{background:#fbf3e1;border-color:#f0dfb7;color:#8a5d16}
+#buyView .unit-note{font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+#buyView .product-body h3{min-height:2.7em}
+#buyView .product-body p{min-height:4.4em}
+#buyView .price-row{align-items:flex-end}
+#buyView .wholesale-price-note{display:block;max-width:100%;font-size:10px;line-height:1.4;color:#6d796d;margin-top:4px;white-space:normal}
+#buyView .wholesale-price-note del{color:#879087;margin-right:4px}
+#buyView .wholesale-price-note b{display:inline-block;color:#27633b;background:#eaf3e5;border-radius:5px;padding:2px 4px;font-size:9px}
+#buyView .retail-price-note{display:block;font-size:10px;line-height:1.4;color:#778177;margin-top:4px}
+#buyView .price-main{min-width:0}
+#buyView .price-main>b{font-size:21px;white-space:nowrap}
+#buyView .add{white-space:normal;min-width:100px;padding:10px 11px;border-radius:10px;font-size:11px}
+#sellView .section-head p{max-width:650px}
+#sellView .sell-layout{align-items:start;gap:22px}
+#sellView .stepper{background:#f9fbf7;border:1px solid #e1e8dd;box-shadow:none}
+#sellView .step{padding:13px 10px}
+#sellView .step b{font-size:13px;color:#293d2e}
+#sellView .step span{font-size:11px;line-height:1.5}
+#sellView .form-card{border:1px solid #e2e8df;box-shadow:0 12px 36px rgba(24,48,31,.05)}
+#sellView .form-step h3{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.025em}
+#sellView .form-step>p{font-size:13px;line-height:1.6;color:#6a766b}
+#sellView .choice-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#sellView .option{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:136px;padding:16px;border-radius:14px;background:#fff;border:1px solid #e1e7de;box-shadow:none}
+#sellView .option .emoji{width:38px;height:38px;display:grid;place-items:center;background:#f1f5ed;border-radius:10px;font-size:23px}
+#sellView .option b{margin-top:5px;font-size:16px;color:#253b2c}
+#sellView .option span:last-child{font-size:11px;line-height:1.4;color:#6f7c70}
+#sellView .option.selected{border:1.5px solid #34714a;background:#f5f9f1;box-shadow:0 0 0 2px rgba(52,113,74,.05)}
+#sellView .option.selected .emoji{background:#dcebd5}
+@media(max-width:900px){#buyView .buyer-mode-panel{grid-template-columns:1fr;gap:14px}#buyView .buyer-mode-status{grid-column:1}#buyView .product-media{min-height:145px}}
+@media(max-width:760px){#sellView .choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#sellView .option{padding:12px;min-height:122px}#sellView .option b{font-size:14px}#sellView .option span:last-child{font-size:10px}#buyView .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#buyView .price-row{align-items:stretch}#buyView .price-main>b{font-size:19px}}
+@media(max-width:520px){#buyView .buyer-mode-panel{padding:14px;gap:12px}#buyView .buyer-mode-options{grid-template-columns:1fr;gap:8px}#buyView .buyer-mode-btn{padding:11px}#buyView .buyer-mode-heading h3{font-size:21px}#buyView .buyer-mode-heading p{font-size:11px}#buyView .buyer-mode-status{font-size:10px}#buyView .product-media{aspect-ratio:1.05/1;min-height:0}#buyView .product-body h3{font-size:13px;min-height:2.6em}#buyView .product-body p{font-size:10px;min-height:5em}#buyView .unit-note{font-size:9px}#buyView .wholesale-price-note{font-size:9px}#buyView .add{min-width:0;min-height:39px;font-size:10px;padding:9px 6px}#sellView .choice-grid{grid-template-columns:1fr;gap:9px}#sellView .option{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:11px;align-items:center;min-height:0;padding:12px}#sellView .option .emoji{grid-row:1/3;grid-column:1;width:40px;height:40px}#sellView .option b{grid-column:2;grid-row:1;margin:0}#sellView .option span:last-child{grid-column:2;grid-row:2}}
+
+</style>
+
+<style id="v18-image-fallback-reliability">
+/* Keep a category cue visible while remote product photography is loading. */
+#buyView .photo-fallback-icon{display:grid!important;position:absolute;inset:0;z-index:2;place-items:center;font-size:48px;color:#315e3d;background:linear-gradient(145deg,#f6f8f2,#e8efe2);pointer-events:none}
+#buyView .product-media.image-loaded .photo-fallback-icon{display:none!important}
+#buyView .product-media .tag{z-index:4!important}
+#buyView .product-media.image-fallback .product-photo{display:none!important}
+@media(max-width:520px){#buyView .photo-fallback-icon{font-size:39px}}
+</style>
